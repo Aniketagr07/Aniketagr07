@@ -2,7 +2,7 @@ name: Update developer dashboard
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -62,7 +62,27 @@ jobs:
             dist/github-contribution-grid-snake.svg \
             dist/github-contribution-grid-snake-dark.svg
 
+      - name: Check if generated dashboard changed
+        id: diffcheck
+        run: |
+          CHANGED=false
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            CHANGED=true
+          elif git fetch --depth 1 origin output 2>/dev/null; then
+            for f in 01-hero.svg 02-about.svg 03-dashboard.svg 04-stack.svg 05-contributions.svg 06-activity-trophies.svg; do
+              if ! git show "origin/output:$f" >/tmp/prev.svg 2>/dev/null || ! cmp -s "dist/$f" /tmp/prev.svg; then
+                CHANGED=true
+                break
+              fi
+            done
+          else
+            CHANGED=true
+          fi
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          echo "Dashboard changed: $CHANGED"
+
       - name: Publish all generated assets to output branch
+        if: steps.diffcheck.outputs.changed == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -71,6 +91,7 @@ jobs:
           force_orphan: true
 
       - name: Bust GitHub Camo cache in README
+        if: steps.diffcheck.outputs.changed == 'true'
         env:
           CACHE_VER: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |

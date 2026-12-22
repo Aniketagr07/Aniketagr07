@@ -1,32 +1,32 @@
 <div align="center">
 
 <!-- Card 1: Animated Radial Visualizer Hero + Real Avatar -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/01-hero.svg?v=4" width="100%" alt="Aniket Agarwal — AI &amp; Full-Stack Developer" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/01-hero.svg?v=5" width="100%" alt="Aniket Agarwal — AI &amp; Full-Stack Developer" />
 
 <br/>
 
 <!-- Card 2: Interactive Chat Intro -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/02-about.svg?v=4" width="100%" alt="About Aniket Agarwal — Interactive Chat Introduction" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/02-about.svg?v=5" width="100%" alt="About Aniket Agarwal — Interactive Chat Introduction" />
 
 <br/>
 
 <!-- Card 3: Evolving Byte Code Pet + XP & Level System -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/03-dashboard.svg?v=4" width="100%" alt="Byte Code Pet Companion, Level, XP Progression &amp; Live Developer Metrics" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/03-dashboard.svg?v=5" width="100%" alt="Byte Code Pet Companion, Level, XP Progression &amp; Live Developer Metrics" />
 
 <br/>
 
 <!-- Card 4: Orbiting Tech Stack Constellation -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/04-stack.svg?v=4" width="100%" alt="Technology Stack — Languages, Frontend, Backend, AI, Cloud &amp; Tools" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/04-stack.svg?v=5" width="100%" alt="Technology Stack — Languages, Frontend, Backend, AI, Cloud &amp; Tools" />
 
 <br/>
 
 <!-- Card 5: Full-Year Contribution Matrix + Animated Scanner -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/05-contributions.svg?v=4" width="100%" alt="Annual GitHub Contribution Matrix, Current Streak &amp; Longest Streak" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/05-contributions.svg?v=5" width="100%" alt="Annual GitHub Contribution Matrix, Current Streak &amp; Longest Streak" />
 
 <br/>
 
 <!-- Card 6: Contribution Activity Peaks + Bespoke Trophy Cabinet -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg?v=4" width="100%" alt="Contribution Activity Graph &amp; Live Trophy Cabinet" />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg?v=5" width="100%" alt="Contribution Activity Graph &amp; Live Trophy Cabinet" />
 
 </div>
 

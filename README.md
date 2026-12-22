@@ -38,7 +38,7 @@
 
 <div align="center">
 
-<a href="https://github.com/shivampatilck-1010/cortex-code-platform">
+<a href="https://cortex-code-platform-staging.cortexbuild1.workers.dev">
   <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-cortex.svg?v=51194976770-1" width="49%" alt="Cortex Code Platform — Universal cloud dev ecosystem" />
 </a>
 <a href="https://github.com/Aniketagr07/Multi_Model_AI_Agent">
@@ -50,7 +50,7 @@
 <a href="https://github.com/Aniketagr07/AI_Automated_Document-Verification">
   <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-docverify.svg?v=51194976770-1" width="49%" alt="AI Automated Document Verification" />
 </a>
-<a href="https://github.com/Aniketagr07/Portfolio">
+<a href="https://aniketagr07.github.io/Portfolio/">
   <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-portfolio.svg?v=51194976770-1" width="49%" alt="Personal Developer Portfolio" />
 </a>
 
@@ -71,10 +71,10 @@
 
 | Project | Focus | Repository |
 |---|---|---|
-| **Cortex Code Platform** | 16-language cloud sandbox &amp; Gemini AI Auto-Fix | [Open Repo ↗](https://github.com/shivampatilck-1010/cortex-code-platform) |
+| **Cortex Code Platform** | 16-language cloud sandbox &amp; Gemini AI Auto-Fix | [Open Website ↗](https://cortex-code-platform-staging.cortexbuild1.workers.dev) · [Repo](https://github.com/shivampatilck-1010/cortex-code-platform) |
 | **OmniAI** | React + FastAPI multi-LLM routing &amp; comparison | [Open Repo ↗](https://github.com/Aniketagr07/Multi_Model_AI_Agent) |
 | **AI Document Verification** | Python automated AI verification workflow | [Open Repo ↗](https://github.com/Aniketagr07/AI_Automated_Document-Verification) |
-| **Personal Portfolio** | Developer portfolio &amp; web showcase | [Open Repo ↗](https://github.com/Aniketagr07/Portfolio) |
+| **Personal Portfolio** | Developer portfolio &amp; web showcase | [Open Website ↗](https://aniketagr07.github.io/Portfolio/) · [Repo](https://github.com/Aniketagr07/Portfolio) |
 | **Java &amp; DSA Journey** | Core Java, OOP, multithreading &amp; DSA | [Open Repo ↗](https://github.com/Aniketagr07/Java-and-DSA-Journey) |
 | **Full-Stack Journey** | React, Node.js, Express, APIs &amp; deployment | [Open Repo ↗](https://github.com/Aniketagr07/Full-Stack-Journey) |
 
@@ -94,11 +94,11 @@
   <img src="https://img.shields.io/badge/Projects-0B1120?style=for-the-badge&logo=githubactions&logoColor=FBBF24" alt="Projects" />
 </a>
 &nbsp;
-<a href="https://github.com/Aniketagr07/Portfolio">
+<a href="https://aniketagr07.github.io/Portfolio/">
   <img src="https://img.shields.io/badge/Portfolio-0B1120?style=for-the-badge&logo=vercel&logoColor=A78BFA" alt="Portfolio" />
 </a>
 &nbsp;
-<a href="https://www.linkedin.com/">
+<a href="https://www.linkedin.com/in/aniket-agarwal-oo7">
   <img src="https://img.shields.io/badge/LinkedIn-0B1120?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
 </a>
 

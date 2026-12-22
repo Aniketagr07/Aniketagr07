@@ -1123,6 +1123,9 @@ const renderProjectCard = (cfg, index) => {
 
   const dur = (4.6 + index * 0.5).toFixed(1);
 
+  const ctaText = cfg.cta || "OPEN REPO ↗";
+  const ctaW = ctaText.length > 12 ? 142 : 128;
+  const ctaX = 466 - ctaW;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="490" height="224" viewBox="0 0 490 224" role="img" aria-labelledby="${id}t ${id}d">
 <title id="${id}t">${safe(cfg.title)}</title>
@@ -1179,10 +1182,10 @@ const renderProjectCard = (cfg, index) => {
   </g>
 
   <!-- Footer CTA pill -->
-  <text x="26" y="206" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(cfg.repoLabel)}</text>
-  <g transform="translate(338 190)">
-    <rect width="128" height="24" rx="12" fill="#0F1B33" stroke="${cfg.accent}" stroke-opacity="0.65" stroke-width="1"/>
-    <text x="64" y="15.5" text-anchor="middle" fill="${cfg.accent}" font-family="${FONT_MONO}" font-size="10" font-weight="700">OPEN REPO ↗</text>
+  <text x="26" y="206" fill="#64748B" font-family="${FONT_MONO}" font-size="${cfg.repoLabel.length > 42 ? "8.8" : "10"}">${safe(cfg.repoLabel)}</text>
+  <g transform="translate(${ctaX} 190)">
+    <rect width="${ctaW}" height="24" rx="12" fill="#0F1B33" stroke="${cfg.accent}" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="${ctaW / 2}" y="15.5" text-anchor="middle" fill="${cfg.accent}" font-family="${FONT_MONO}" font-size="10" font-weight="700">${safe(ctaText)}</text>
   </g>
 
   <!-- Subtle outer frame highlight -->
@@ -1204,7 +1207,8 @@ const projectCards = [
       "Gemini AI Auto-Fix, step-debugging & coding arena."
     ],
     tags: ["Cloud Sandbox", "Gemini AI", "16 Langs"],
-    repoLabel: "shivampatilck-1010/cortex-code-platform"
+    repoLabel: "cortex-code-platform-staging.cortexbuild1.workers.dev",
+    cta: "OPEN WEBSITE ↗"
   },
   {
     file: "project-omniai.svg",
@@ -1246,7 +1250,8 @@ const projectCards = [
       "projects, core skills, and engineering background."
     ],
     tags: ["HTML", "CSS", "JavaScript"],
-    repoLabel: "Aniketagr07/Portfolio"
+    repoLabel: "aniketagr07.github.io/Portfolio",
+    cta: "OPEN WEBSITE ↗"
   },
   {
     file: "project-javadsa.svg",

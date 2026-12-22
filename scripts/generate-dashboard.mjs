@@ -1222,7 +1222,8 @@ const projectCards = [
       "comparison and intelligent prompt routing."
     ],
     tags: ["React", "FastAPI", "Multi-LLM"],
-    repoLabel: "Aniketagr07/Multi_Model_AI_Agent"
+    repoLabel: "omniai.aniket-agr2007.workers.dev",
+    cta: "OPEN WEBSITE ↗"
   },
   {
     file: "project-docverify.svg",

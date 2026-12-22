@@ -1,11 +1,15 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
 const username = process.env.GH_USERNAME || "Aniketagr07";
+const displayName = process.env.GH_DISPLAY_NAME || "Aniket Agarwal";
 const token = process.env.GH_TOKEN;
 
 const query = `
 query($login: String!) {
   user(login: $login) {
+    name
+    avatarUrl(size: 240)
+    followers { totalCount }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -16,9 +20,35 @@ query($login: String!) {
     }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) {
       totalCount
+      nodes { stargazerCount }
     }
   }
 }`;
+
+async function fetchAvatarDataUri(avatarUrl) {
+  const candidates = [
+    avatarUrl,
+    `https://avatars.githubusercontent.com/${encodeURIComponent(username)}?s=240`,
+    `https://github.com/${encodeURIComponent(username)}.png?size=240`
+  ].filter(Boolean);
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, {
+        headers: { "User-Agent": "github-profile-dashboard" },
+        redirect: "follow"
+      });
+      if (!res.ok) continue;
+      const contentType = res.headers.get("content-type") || "image/png";
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 0) {
+        return `data:${contentType.split(";")[0]};base64,${buf.toString("base64")}`;
+      }
+    } catch {
+      // Try next avatar source
+    }
+  }
+  return null;
+}
 
 async function fetchFromGraphQL() {
   if (!token) throw new Error("GH_TOKEN is not set.");
@@ -50,8 +80,22 @@ async function fetchFromGraphQL() {
   const days = weeks.flatMap(w => (Array.isArray(w?.contributionDays) ? w.contributionDays : []));
   const total = Number(calendar?.totalContributions ?? 0);
   const repoCount = Number(user?.repositories?.totalCount ?? 0);
+  const followers = Number(user?.followers?.totalCount ?? 0);
+  const stars = Array.isArray(user?.repositories?.nodes)
+    ? user.repositories.nodes.reduce((sum, r) => sum + Number(r?.stargazerCount ?? 0), 0)
+    : 0;
 
-  return { days, weeks, total, repoCount, source: "graphql" };
+  return {
+    name: user?.name || displayName,
+    avatarUrl: user?.avatarUrl || null,
+    days,
+    weeks,
+    total,
+    repoCount,
+    followers,
+    stars,
+    source: "graphql"
+  };
 }
 
 async function fetchFromPublicContributions() {
@@ -105,6 +149,8 @@ async function fetchFromPublicContributions() {
   const weeks = Array.from(weeksMap.values()).map(contributionDays => ({ contributionDays }));
 
   let repoCount = 0;
+  let followers = 0;
+  let name = displayName;
   try {
     const headers = { "User-Agent": "github-profile-dashboard" };
     if (token) headers.Authorization = `Bearer ${token}`;
@@ -112,12 +158,31 @@ async function fetchFromPublicContributions() {
     if (uRes.ok) {
       const uJson = await uRes.json();
       repoCount = Number(uJson?.public_repos ?? 0);
+      followers = Number(uJson?.followers ?? 0);
+      if (uJson?.name) name = uJson.name;
     }
   } catch {
-    repoCount = 0;
+    // Best-effort fallback below
   }
 
-  return { days, weeks, total, repoCount, source: "public-html" };
+  if (followers === 0 || repoCount === 0) {
+    try {
+      const pRes = await fetch(`https://github.com/${encodeURIComponent(username)}`, {
+        headers: { "User-Agent": "github-profile-dashboard" }
+      });
+      if (pRes.ok) {
+        const pHtml = await pRes.text();
+        const fMatch = pHtml.match(/(\d+)\s*<\/span>\s*follower/i);
+        if (fMatch && followers === 0) followers = Number(fMatch[1]);
+        const rMatch = pHtml.match(/Repositories\s*<span[^>]*>(\d+)<\/span>/i);
+        if (rMatch && repoCount === 0) repoCount = Number(rMatch[1]);
+      }
+    } catch {
+      // Keep safe numeric defaults
+    }
+  }
+
+  return { name, days, weeks, total, repoCount, followers, stars: 0, source: "public-html" };
 }
 
 const getPetEvolution = (total, streak) => ({
@@ -129,6 +194,32 @@ const getPetEvolution = (total, streak) => ({
   mood: streak >= 7 ? "OVERCHARGED" : streak >= 3 ? "IN FLOW" : total > 0 ? "ACTIVE" : "STANDBY"
 });
 
+const computeLongestStreak = days => {
+  let maxStreak = 0;
+  let currentStreak = 0;
+  for (let i = 0; i < days.length; i++) {
+    if (Number(days[i]?.contributionCount ?? 0) > 0) {
+      currentStreak++;
+      maxStreak = Math.max(maxStreak, currentStreak);
+    } else {
+      currentStreak = 0;
+    }
+  }
+  return maxStreak;
+};
+
+const getTrophyTier = (value, thresholds) => {
+  const ranks = ["D", "C", "B", "A", "S"];
+  const colors = ["#64748B", "#22D3EE", "#38BDF8", "#FBBF24", "#A78BFA"];
+  const glows = ["#475569", "#06B6D4", "#0EA5E9", "#F59E0B", "#8B5CF6"];
+  for (let i = thresholds.length - 1; i >= 0; i--) {
+    if (value >= thresholds[i]) {
+      return { rank: ranks[i + 1], color: colors[i + 1], glow: glows[i + 1] };
+    }
+  }
+  return { rank: ranks[0], color: colors[0], glow: glows[0] };
+};
+
 const safe = s => String(s).replace(/[&<>"']/g, c => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -136,6 +227,9 @@ const safe = s => String(s).replace(/[&<>"']/g, c => ({
   '"': "&quot;",
   "'": "&apos;"
 }[c]));
+
+const FONT_SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif";
+const FONT_MONO = "ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace";
 
 let stats;
 try {
@@ -145,17 +239,26 @@ try {
   stats = await fetchFromPublicContributions();
 }
 
-const { days, weeks, total, repoCount, source } = stats;
+const avatarUri = await fetchAvatarDataUri(stats.avatarUrl);
+const { name, days, weeks, total, repoCount, followers, stars, source } = stats;
 
-// Calculate current consecutive streak from the most recent contribution day.
+// Current consecutive streak (allow today to have 0 so active streaks aren't prematurely broken).
 let streak = 0;
+let streakEndIdx = -1;
 for (let i = days.length - 1; i >= 0; i--) {
   const count = Number(days[i]?.contributionCount ?? 0);
-  if (count > 0) streak++;
-  else if (i === days.length - 1) continue;
-  else break;
+  if (count > 0) {
+    if (streakEndIdx === -1) streakEndIdx = i;
+    streak++;
+  } else if (i === days.length - 1) {
+    continue;
+  } else {
+    break;
+  }
 }
+const streakStartIdx = streakEndIdx >= 0 ? streakEndIdx - streak + 1 : -1;
 
+const longestStreak = computeLongestStreak(days);
 const activeWeeks = weeks.filter(w =>
   (Array.isArray(w?.contributionDays) ? w.contributionDays : []).some(
     d => Number(d?.contributionCount ?? 0) > 0
@@ -165,40 +268,262 @@ const activeWeeks = weeks.filter(w =>
 const level = Math.max(1, Math.floor(total / 50) + 1);
 const xp = total % 50;
 const nextLevel = 50 - xp;
-const xpBarWidth = Math.max(0, Math.min(520, Math.round((520 * xp) / 50)));
+const xpBarWidth = Math.max(0, Math.min(560, Math.round((560 * xp) / 50)));
 const pet = getPetEvolution(total, streak);
 const nextStageLabel = pet.nextAt
   ? `${pet.remaining} more to evolve to ${pet.tier === 1 ? "SPARK" : pet.tier === 2 ? "PULSE" : "NEXUS"}`
   : "MAX EVOLUTION REACHED";
 
-// Build subtle 26-week x 7-day heatmap (last 182 days).
-const recent = days.slice(-182);
-const cellSize = 18;
-const cellGap = 6;
-const gridCols = Math.max(1, Math.ceil(recent.length / 7));
-const gridWidth = gridCols * (cellSize + cellGap) - cellGap;
-const gridStartX = Math.round((916 - gridWidth) / 2) + 42;
-const gridStartY = 398;
-
-const heatColor = n => {
-  if (n <= 0) return "#111A2C";
-  if (n < 3) return "#0E4B63";
-  if (n < 6) return "#0B7A9E";
-  if (n < 10) return "#22D3EE";
-  return "#A78BFA";
+const formatShortDate = iso => {
+  if (!iso) return "";
+  const dt = new Date(`${iso}T00:00:00Z`);
+  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 };
 
-const gridRects = recent.map((d, i) => {
-  const col = Math.floor(i / 7);
-  const row = i % 7;
-  const x = gridStartX + col * (cellSize + cellGap);
-  const y = gridStartY + row * (cellSize + cellGap);
-  const n = Number(d?.contributionCount ?? 0);
-  const dateLabel = safe(d?.date ?? "unknown");
-  return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="4" fill="${heatColor(n)}" stroke="#1B2842" stroke-width="0.6"><title>${dateLabel}: ${n} contribution${n === 1 ? "" : "s"}</title></rect>`;
+const streakRange = streak > 0 && streakStartIdx >= 0
+  ? `${formatShortDate(days[streakStartIdx]?.date)} – ${formatShortDate(days[streakEndIdx]?.date)}`
+  : "No active streak";
+
+const yearRange = days.length > 0
+  ? `${formatShortDate(days[0]?.date)} – Present`
+  : "Last 12 months";
+
+const sharedDefs = `
+  <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070B16"/>
+    <stop offset="55%" stop-color="#0B1120"/>
+    <stop offset="100%" stop-color="#0E1328"/>
+  </linearGradient>
+  <radialGradient id="glowCyan" cx="16%" cy="20%" r="55%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAmber" cx="84%" cy="76%" r="48%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowViolet" cx="82%" cy="18%" r="45%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#FBBF24"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="auraGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+`;
+
+/* ============================================================
+   1. 01-hero.svg — Radial Visualizer Avatar + Terminal Bio
+   ============================================================ */
+const ringCx = 215, ringCy = 162, ringR = 96;
+const numBars = 48;
+const ringBars = Array.from({ length: numBars }, (_, i) => {
+  const angle = (i / numBars) * Math.PI * 2;
+  const barLen = 10 + Math.round(Math.abs(Math.sin(i * 1.45)) * 18 + Math.cos(i * 0.7) * 5);
+  const pulseLen = Math.max(8, barLen + ((i % 3 === 0) ? 10 : -4));
+  const x1 = (ringCx + Math.cos(angle) * (ringR + 8)).toFixed(1);
+  const y1 = (ringCy + Math.sin(angle) * (ringR + 8)).toFixed(1);
+  const x2 = (ringCx + Math.cos(angle) * (ringR + 8 + barLen)).toFixed(1);
+  const y2 = (ringCy + Math.sin(angle) * (ringR + 8 + barLen)).toFixed(1);
+  const px2 = (ringCx + Math.cos(angle) * (ringR + 8 + pulseLen)).toFixed(1);
+  const py2 = (ringCy + Math.sin(angle) * (ringR + 8 + pulseLen)).toFixed(1);
+  const color = i % 4 === 0 ? "#F59E0B" : i % 4 === 1 ? "#22D3EE" : i % 4 === 2 ? "#A3E635" : "#A78BFA";
+  const dur = (2.2 + (i % 7) * 0.35).toFixed(2);
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="${x2};${px2};${x2}" dur="${dur}s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="${y2};${py2};${y2}" dur="${dur}s" repeatCount="indefinite"/>
+  </line>`;
 }).join("");
 
-// Build evolving Code Pet visual layers centered at (185, 198).
+const orbNodes = [
+  { angle: 0.4, r: 142, color: "#22D3EE", label: "PY" },
+  { angle: 1.5, r: 146, color: "#F59E0B", label: "JS" },
+  { angle: 2.7, r: 142, color: "#A78BFA", label: "AI" },
+  { angle: 3.9, r: 146, color: "#38BDF8", label: "C++" },
+  { angle: 5.1, r: 140, color: "#A3E635", label: "JV" }
+].map(n => {
+  const cx = (ringCx + Math.cos(n.angle) * n.r).toFixed(1);
+  const cy = (ringCy + Math.sin(n.angle) * n.r).toFixed(1);
+  return `<g>
+    <circle cx="${cx}" cy="${cy}" r="13" fill="#0B1324" stroke="${n.color}" stroke-width="1.4" opacity="0.95"/>
+    <text x="${cx}" y="${(Number(cy) + 3.5).toFixed(1)}" text-anchor="middle" fill="${n.color}" font-family="${FONT_MONO}" font-size="8.5" font-weight="700">${n.label}</text>
+  </g>`;
+}).join("");
+
+const heroAvatarBlock = avatarUri
+  ? `<image href="${avatarUri}" x="${ringCx - 82}" y="${ringCy - 82}" width="164" height="164" clip-path="url(#heroAvatarClip)" preserveAspectRatio="xMidYMid slice"/>`
+  : `<circle cx="${ringCx}" cy="${ringCy}" r="82" fill="#0F172A"/>
+     <text x="${ringCx}" y="${ringCy + 14}" text-anchor="middle" fill="#22D3EE" font-family="${FONT_SANS}" font-size="44" font-weight="700">AA</text>`;
+
+const heroSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" role="img" aria-labelledby="t d">
+<title id="t">${safe(name)} - AI and Full-Stack Developer</title>
+<desc id="d">Animated profile hero for ${safe(name)} with ${followers} followers, ${stars} stars, ${repoCount} repositories, and ${total} contributions.</desc>
+<defs>
+  ${sharedDefs}
+  <clipPath id="heroAvatarClip"><circle cx="${ringCx}" cy="${ringCy}" r="82"/></clipPath>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#1E293B" opacity="0.55"/>
+  </pattern>
+</defs>
+
+<rect width="1000" height="324" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="324" rx="22" fill="url(#dots)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowCyan)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowViolet)"/>
+
+<!-- Left: Animated Radial Ring + Avatar -->
+<g>
+  <circle cx="${ringCx}" cy="${ringCy}" r="118" fill="#22D3EE" opacity="0.06" filter="url(#auraGlow)"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 ${ringCx} ${ringCy}" to="360 ${ringCx} ${ringCy}" dur="48s" repeatCount="indefinite"/>
+    ${ringBars}
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="360 ${ringCx} ${ringCy}" to="0 ${ringCx} ${ringCy}" dur="36s" repeatCount="indefinite"/>
+    <circle cx="${ringCx}" cy="${ringCy}" r="142" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 7"/>
+    ${orbNodes}
+  </g>
+  <circle cx="${ringCx}" cy="${ringCy}" r="88" fill="none" stroke="url(#amberGrad)" stroke-width="2.4" filter="url(#softGlow)"/>
+  ${heroAvatarBlock}
+</g>
+
+<!-- Right: Terminal Identity -->
+<g transform="translate(430 58)">
+  <text x="0" y="0" fill="#64748B" font-family="${FONT_MONO}" font-size="12.5" letter-spacing="1.2">~/github $ <tspan fill="#22D3EE">whoami</tspan></text>
+  <text x="0" y="54" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="46" font-weight="800" letter-spacing="-1">${safe(name)}</text>
+
+  <text x="0" y="92" fill="#FBBF24" font-family="${FONT_MONO}" font-size="17" font-weight="600">Building AI-powered systems</text>
+  <rect x="292" y="75" width="9" height="20" rx="1.5" fill="#F59E0B">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Subtle metadata lines -->
+  <g font-family="${FONT_SANS}" font-size="14" fill="#CBD5E1">
+    <circle cx="6" cy="127" r="3.5" fill="#22D3EE"/>
+    <text x="20" y="132">AI &amp; Full-Stack Developer  ·  <tspan fill="#94A3B8">@${safe(username)}</tspan></text>
+    <circle cx="6" cy="153" r="3.5" fill="#A78BFA"/>
+    <text x="20" y="158">Exploring: <tspan fill="#E2E8F0">LLMs · AI Agents · Multi-Model Routing</tspan></text>
+    <circle cx="6" cy="179" r="3.5" fill="#F59E0B"/>
+    <text x="20" y="184">Stack: <tspan fill="#E2E8F0">C++ · Java · Python · React · FastAPI</tspan></text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="0" y1="202" x2="510" y2="202" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- 4 Inline Stats -->
+  <g transform="translate(0 232)" font-family="${FONT_SANS}">
+    <text x="0" y="0" fill="#F8FAFC" font-size="25" font-weight="700">${followers}</text>
+    <text x="0" y="18" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">followers</text>
+
+    <text x="118" y="0" fill="#F8FAFC" font-size="25" font-weight="700">${stars}</text>
+    <text x="118" y="18" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">stars</text>
+
+    <text x="220" y="0" fill="#F8FAFC" font-size="25" font-weight="700">${repoCount}</text>
+    <text x="220" y="18" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">repositories</text>
+
+    <text x="358" y="0" fill="#22D3EE" font-size="25" font-weight="700">${total.toLocaleString("en-US")}</text>
+    <text x="358" y="18" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">contributions</text>
+  </g>
+</g>
+</svg>`;
+
+/* ============================================================
+   2. 02-about.svg — Interactive Chat Intro Window
+   ============================================================ */
+const miniAvatarBlock = avatarUri
+  ? `<image href="${avatarUri}" x="34" y="20" width="38" height="38" clip-path="url(#miniAvatarClip)" preserveAspectRatio="xMidYMid slice"/>`
+  : `<circle cx="53" cy="39" r="19" fill="#0F172A" stroke="#22D3EE" stroke-width="1.2"/>
+     <text x="53" y="44" text-anchor="middle" fill="#22D3EE" font-family="${FONT_SANS}" font-size="13" font-weight="700">AA</text>`;
+
+const aboutSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="316" viewBox="0 0 1000 316" role="img" aria-labelledby="t d">
+<title id="t">About ${safe(name)} - Interactive Chat Intro</title>
+<desc id="d">Chat-style introduction covering what Aniket builds, explores, and collaborates on.</desc>
+<defs>
+  ${sharedDefs}
+  <clipPath id="miniAvatarClip"><circle cx="53" cy="39" r="19"/></clipPath>
+</defs>
+
+<rect width="1000" height="316" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="316" rx="22" fill="url(#glowViolet)"/>
+
+<!-- Chat Header -->
+<rect x="0" y="0" width="1000" height="74" rx="22" fill="#090F1E"/>
+<rect x="0" y="52" width="1000" height="22" fill="#090F1E"/>
+<line x1="0" y1="74" x2="1000" y2="74" stroke="#1E293B" stroke-width="1"/>
+${miniAvatarBlock}
+<circle cx="67" cy="52" r="5.5" fill="#10B981" stroke="#090F1E" stroke-width="2">
+  <animate attributeName="opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/>
+</circle>
+<text x="86" y="37" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="15" font-weight="700">${safe(name)}</text>
+<text x="86" y="54" fill="#10B981" font-family="${FONT_MONO}" font-size="11">online <tspan fill="#64748B">· usually replies in a commit</tspan></text>
+<rect x="862" y="25" width="104" height="26" rx="13" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+<text x="914" y="42" text-anchor="middle" fill="#94A3B8" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.2">ABOUT.CHAT</text>
+
+<!-- Chat Bubbles -->
+<g font-family="${FONT_SANS}" font-size="13.5">
+  <!-- Bubble 1 (Left) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.04;0.14;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="34" y="96" width="194" height="38" rx="19" fill="#151E32" stroke="#26334D" stroke-width="1"/>
+    <text x="54" y="120" fill="#E2E8F0">Hey! Quick intro?</text>
+  </g>
+
+  <!-- Bubble 2 (Right) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.18;0.28;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="442" y="114" width="524" height="40" rx="20" fill="url(#amberGrad)"/>
+    <text x="466" y="139" fill="#090D16" font-weight="600">Hi, I&apos;m Aniket — an AI &amp; full-stack developer building practical tools.</text>
+  </g>
+
+  <!-- Bubble 3 (Left) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.34;0.44;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="34" y="166" width="218" height="38" rx="19" fill="#151E32" stroke="#26334D" stroke-width="1"/>
+    <text x="54" y="190" fill="#E2E8F0">What are you building?</text>
+  </g>
+
+  <!-- Bubble 4 (Right) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48;0.58;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="410" y="186" width="556" height="40" rx="20" fill="#0E2A3F" stroke="#22D3EE" stroke-width="1.2"/>
+    <text x="434" y="211" fill="#E0F2FE" font-weight="500">Multi-model AI apps, cloud coding platforms &amp; intelligent workflows.</text>
+  </g>
+
+  <!-- Bubble 5 (Left) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.64;0.74;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="34" y="236" width="228" height="38" rx="19" fill="#151E32" stroke="#26334D" stroke-width="1"/>
+    <text x="54" y="260" fill="#E2E8F0">Open to collaborating?</text>
+  </g>
+
+  <!-- Bubble 6 (Right) -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.76;0.86;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="520" y="254" width="446" height="40" rx="20" fill="#1B1938" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="544" y="279" fill="#EDE9FE" font-weight="500">Always — let&apos;s build something ambitious that scales.</text>
+  </g>
+</g>
+</svg>`;
+
+/* ============================================================
+   3. 03-dashboard.svg (and dashboard.svg) — Evolving Byte Pet
+   ============================================================ */
 const petMouth =
   streak >= 7 ? `<path d="M170 212 Q185 224 200 212" fill="none" stroke="${pet.accent}" stroke-width="3" stroke-linecap="round"/>` :
   streak >= 3 ? `<path d="M172 213 Q185 222 198 213" fill="none" stroke="${pet.accent}" stroke-width="2.6" stroke-linecap="round"/>` :
@@ -206,13 +531,13 @@ const petMouth =
   `<line x1="176" y1="215" x2="194" y2="215" stroke="${pet.accent}" stroke-width="2.2" stroke-linecap="round"/>`;
 
 const tierRings = `
-  ${pet.tier >= 2 ? `<ellipse cx="185" cy="198" rx="76" ry="22" fill="none" stroke="${pet.accent}" stroke-width="1.4" stroke-opacity="0.55" transform="rotate(-16 185 198)">
-    <animate attributeName="stroke-opacity" values="0.35;0.85;0.35" dur="3.6s" repeatCount="indefinite"/>
+  ${pet.tier >= 2 ? `<ellipse cx="185" cy="198" rx="76" ry="22" fill="none" stroke="${pet.accent}" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(-16 185 198)">
+    <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="3.6s" repeatCount="indefinite"/>
   </ellipse>` : ""}
-  ${pet.tier >= 3 ? `<ellipse cx="185" cy="198" rx="84" ry="24" fill="none" stroke="#8B5CF6" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(20 185 198)">
-    <animate attributeName="stroke-opacity" values="0.25;0.75;0.25" dur="4.2s" repeatCount="indefinite"/>
+  ${pet.tier >= 3 ? `<ellipse cx="185" cy="198" rx="84" ry="24" fill="none" stroke="#8B5CF6" stroke-width="1.3" stroke-opacity="0.55" transform="rotate(20 185 198)">
+    <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4.2s" repeatCount="indefinite"/>
   </ellipse>` : ""}
-  ${pet.tier >= 4 ? `<circle cx="185" cy="198" r="88" fill="none" stroke="url(#accentGrad)" stroke-width="1.2" stroke-dasharray="6 8" stroke-opacity="0.7">
+  ${pet.tier >= 4 ? `<circle cx="185" cy="198" r="88" fill="none" stroke="url(#accentGrad)" stroke-width="1.4" stroke-dasharray="6 8" stroke-opacity="0.75">
     <animateTransform attributeName="transform" type="rotate" from="0 185 198" to="360 185 198" dur="18s" repeatCount="indefinite"/>
   </circle>` : ""}
 `;
@@ -224,212 +549,433 @@ const tierFeatures = `
     </circle>` : ""}
   ${pet.tier >= 3 ? `<polygon points="126,188 112,202 126,216" fill="#0F172A" stroke="${pet.accent}" stroke-width="1.5"/>
     <polygon points="244,188 258,202 244,216" fill="#0F172A" stroke="${pet.accent}" stroke-width="1.5"/>` : ""}
-  ${pet.tier >= 4 ? `<path d="M162 140 L171 124 L185 135 L199 124 L208 140" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>` : ""}
+  ${pet.tier >= 4 ? `<path d="M162 140 L171 124 L185 135 L199 124 L208 140" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>` : ""}
 `;
 
 const dashboardSvg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="596" viewBox="0 0 1000 596" role="img" aria-labelledby="title desc">
-<title id="title">${safe(username)} gamified developer dashboard</title>
-<desc id="desc">Developer command center for ${safe(username)}: ${total} annual contributions, ${streak} day streak, ${activeWeeks} active weeks, level ${level}, Byte pet stage ${pet.stage}.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="368" viewBox="0 0 1000 368" role="img" aria-labelledby="t d">
+<title id="t">Byte Code Pet and Developer XP Dashboard</title>
+<desc id="d">Companion Byte at stage ${pet.stage}, level ${level}, ${xp}/50 XP, ${total} annual contributions, ${streak} day streak.</desc>
 <defs>
-  <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#050811"/>
-    <stop offset="55%" stop-color="#070D1C"/>
-    <stop offset="100%" stop-color="#0A1024"/>
-  </linearGradient>
-  <radialGradient id="cyanAura" cx="20%" cy="30%" r="45%">
-    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="violetAura" cx="85%" cy="20%" r="40%">
-    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#22D3EE"/>
-    <stop offset="55%" stop-color="#3B82F6"/>
-    <stop offset="100%" stop-color="#A78BFA"/>
-  </linearGradient>
+  ${sharedDefs}
   <linearGradient id="petShell" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#1E293B"/>
     <stop offset="100%" stop-color="#0B1324"/>
   </linearGradient>
-  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-    <feGaussianBlur stdDeviation="5" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="auraGlow" x="-50%" y="-50%" width="200%" height="200%">
-    <feGaussianBlur stdDeviation="16" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
 </defs>
 
-<!-- Outer shell -->
-<rect width="1000" height="596" rx="22" fill="url(#canvasBg)" stroke="#1E293B" stroke-width="1"/>
-<rect width="1000" height="596" rx="22" fill="url(#cyanAura)"/>
-<rect width="1000" height="596" rx="22" fill="url(#violetAura)"/>
+<rect width="1000" height="368" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="368" rx="22" fill="url(#glowCyan)"/>
+<rect width="1000" height="368" rx="22" fill="url(#glowAmber)"/>
 
-<!-- Header bar -->
-<text x="42" y="44" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="2">DEVELOPER COMMAND CENTER // @${safe(username.toUpperCase())}</text>
-<rect x="814" y="24" width="144" height="28" rx="14" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
-<circle cx="832" cy="38" r="4" fill="#22D3EE">
-  <animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/>
+<!-- Header -->
+<text x="42" y="42" fill="#94A3B8" font-family="${FONT_MONO}" font-size="11.5" letter-spacing="2">COMPANION // BYTE · XP &amp; LEVEL SYSTEM</text>
+<rect x="814" y="22" width="144" height="28" rx="14" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="832" cy="36" r="4" fill="#22D3EE">
+  <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/>
 </circle>
-<text x="844" y="42" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">${safe(pet.mood)}</text>
-<line x1="42" y1="62" x2="958" y2="62" stroke="#162238" stroke-width="1"/>
+<text x="844" y="40" fill="#E2E8F0" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="1.2">${safe(pet.mood)}</text>
+<line x1="42" y1="60" x2="958" y2="60" stroke="#162238" stroke-width="1"/>
 
-<!-- Left Card: Futuristic Evolving Code Pet -->
-<rect x="42" y="80" width="286" height="260" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-<text x="64" y="108" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6">COMPANION · BYTE</text>
-<rect x="234" y="92" width="72" height="22" rx="11" fill="#0F1B33" stroke="${pet.accent}" stroke-width="0.9"/>
-<text x="270" y="107" text-anchor="middle" fill="${pet.accent}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="600" letter-spacing="1">${safe(pet.stage)}</text>
+<!-- Left Card: Evolving Byte Pet -->
+<rect x="42" y="78" width="286" height="260" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+<text x="64" y="106" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="1.5">FORM STATUS</text>
+<rect x="234" y="90" width="72" height="22" rx="11" fill="#0F1B33" stroke="${pet.accent}" stroke-width="0.9"/>
+<text x="270" y="105" text-anchor="middle" fill="${pet.accent}" font-family="${FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1">${safe(pet.stage)}</text>
 
-<!-- Pet shadow -->
-<ellipse cx="185" cy="274" rx="48" ry="8" fill="#020617" opacity="0.8">
+<ellipse cx="185" cy="272" rx="48" ry="8" fill="#020617" opacity="0.8">
   <animate attributeName="rx" values="48;40;48" dur="3.4s" repeatCount="indefinite"/>
   <animate attributeName="opacity" values="0.8;0.45;0.8" dur="3.4s" repeatCount="indefinite"/>
 </ellipse>
 
-<!-- Floating Code Pet group -->
 <g>
   <animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="3.4s" repeatCount="indefinite"/>
   ${tierRings}
-  <circle cx="185" cy="198" r="52" fill="${pet.accent}" opacity="0.10" filter="url(#auraGlow)"/>
+  <circle cx="185" cy="198" r="52" fill="${pet.accent}" opacity="0.12" filter="url(#auraGlow)"/>
   ${tierFeatures}
-  <!-- Bot chassis -->
   <rect x="132" y="148" width="106" height="96" rx="34" fill="url(#petShell)" stroke="${pet.accent}" stroke-width="1.8"/>
-  <!-- Glass visor -->
   <rect x="146" y="170" width="78" height="52" rx="18" fill="#050811" stroke="#1E3A5F" stroke-width="1"/>
-  <!-- Subtle visor reflection -->
   <path d="M156 177 L176 177" stroke="#334155" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-  <!-- Blinking eyes -->
   <ellipse cx="168" cy="194" rx="6.5" ry="9" fill="${pet.accent}" filter="url(#softGlow)">
     <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.90;0.94;0.98;1" dur="4.4s" repeatCount="indefinite"/>
   </ellipse>
   <ellipse cx="202" cy="194" rx="6.5" ry="9" fill="${pet.accent}" filter="url(#softGlow)">
     <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.90;0.94;0.98;1" dur="4.4s" repeatCount="indefinite"/>
   </ellipse>
-  <!-- Mood mouth -->
   ${petMouth}
-  <!-- Core indicator -->
   <circle cx="185" cy="233" r="3" fill="${pet.accent}" opacity="0.85"/>
 </g>
 
-<!-- Pet footer status -->
-<text x="185" y="305" text-anchor="middle" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Tier ${pet.tier} / 4 · ${safe(pet.stage)} Form</text>
-<text x="185" y="324" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">${safe(nextStageLabel)}</text>
+<text x="185" y="303" text-anchor="middle" fill="#E2E8F0" font-family="${FONT_SANS}" font-size="13" font-weight="600">Tier ${pet.tier} / 4 · ${safe(pet.stage)} Form</text>
+<text x="185" y="322" text-anchor="middle" fill="#FBBF24" font-family="${FONT_MONO}" font-size="10.5">${safe(nextStageLabel)}</text>
 
-<!-- Right Top: 4 Balanced KPI Bento Cards -->
-<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-  <!-- KPI 1: Annual Contributions -->
-  <rect x="348" y="80" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-  <text x="366" y="108" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" letter-spacing="1.4">CONTRIBUTIONS</text>
-  <text x="366" y="156" fill="#F8FAFC" font-size="38" font-weight="700">${total.toLocaleString("en-US")}</text>
-  <text x="366" y="177" fill="#38BDF8" font-size="11.5">Last 12 months</text>
+<!-- Right Top: 4 Balanced KPIs -->
+<g font-family="${FONT_SANS}">
+  <rect x="348" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="366" y="106" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">CONTRIBUTIONS</text>
+  <text x="366" y="154" fill="#F8FAFC" font-size="36" font-weight="700">${total.toLocaleString("en-US")}</text>
+  <text x="366" y="175" fill="#38BDF8" font-size="11.5">Last 12 months</text>
 
-  <!-- KPI 2: Streak -->
-  <rect x="506" y="80" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-  <text x="524" y="108" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" letter-spacing="1.4">CURRENT STREAK</text>
-  <text x="524" y="156" fill="#F8FAFC" font-size="38" font-weight="700">${streak}<tspan font-size="18" fill="#64748B">d</tspan></text>
-  <text x="524" y="177" fill="#22D3EE" font-size="11.5">${streak >= 3 ? "Momentum active" : "Keep shipping"}</text>
+  <rect x="506" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="524" y="106" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">STREAK</text>
+  <text x="524" y="154" fill="#F8FAFC" font-size="36" font-weight="700">${streak}<tspan font-size="18" fill="#64748B">d</tspan></text>
+  <text x="524" y="175" fill="#FBBF24" font-size="11.5">Best: ${longestStreak}d</text>
 
-  <!-- KPI 3: Active Weeks -->
-  <rect x="664" y="80" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-  <text x="682" y="108" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" letter-spacing="1.4">ACTIVE WEEKS</text>
-  <text x="682" y="156" fill="#F8FAFC" font-size="38" font-weight="700">${activeWeeks}</text>
-  <text x="682" y="177" fill="#A78BFA" font-size="11.5">Consistent output</text>
+  <rect x="664" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="682" y="106" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">ACTIVE WEEKS</text>
+  <text x="682" y="154" fill="#F8FAFC" font-size="36" font-weight="700">${activeWeeks}</text>
+  <text x="682" y="175" fill="#A78BFA" font-size="11.5">Consistent output</text>
 
-  <!-- KPI 4: Public Repos -->
-  <rect x="822" y="80" width="136" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-  <text x="840" y="108" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" letter-spacing="1.4">PUBLIC REPOS</text>
-  <text x="840" y="156" fill="#F8FAFC" font-size="38" font-weight="700">${repoCount}</text>
-  <text x="840" y="177" fill="#94A3B8" font-size="11.5">GitHub owned</text>
+  <rect x="822" y="78" width="136" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="840" y="106" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">PUBLIC REPOS</text>
+  <text x="840" y="154" fill="#F8FAFC" font-size="36" font-weight="700">${repoCount}</text>
+  <text x="840" y="175" fill="#22D3EE" font-size="11.5">GitHub owned</text>
 </g>
 
-<!-- Right Bottom: Level & XP Progression Card -->
-<rect x="348" y="210" width="610" height="130" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-<rect x="372" y="232" width="84" height="26" rx="13" fill="#0F1B33" stroke="#22D3EE" stroke-width="0.9"/>
-<text x="414" y="249" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" letter-spacing="1">LEVEL ${level}</text>
-<text x="472" y="250" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Developer XP Progression</text>
-<text x="932" y="249" text-anchor="end" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">${xp} / 50 XP</text>
+<!-- Right Bottom: Level & XP Progression -->
+<rect x="348" y="208" width="610" height="130" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+<rect x="372" y="230" width="84" height="26" rx="13" fill="#0F1B33" stroke="#22D3EE" stroke-width="0.9"/>
+<text x="414" y="247" text-anchor="middle" fill="#22D3EE" font-family="${FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1">LEVEL ${level}</text>
+<text x="472" y="248" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="16" font-weight="600">Developer XP Progression</text>
+<text x="932" y="247" text-anchor="end" fill="#E2E8F0" font-family="${FONT_MONO}" font-size="13">${xp} / 50 XP</text>
 
-<!-- XP Bar -->
-<rect x="372" y="274" width="560" height="14" rx="7" fill="#111A2C" stroke="#1E293B" stroke-width="0.8"/>
-<rect x="372" y="274" width="${Math.max(0, Math.min(560, Math.round((560 * xp) / 50)))}" height="14" rx="7" fill="url(#accentGrad)">
-  <animate attributeName="width" from="0" to="${Math.max(0, Math.min(560, Math.round((560 * xp) / 50)))}" dur="1.4s" fill="freeze"/>
+<rect x="372" y="272" width="560" height="14" rx="7" fill="#111A2C" stroke="#1E293B" stroke-width="0.8"/>
+<rect x="372" y="272" width="${xpBarWidth}" height="14" rx="7" fill="url(#accentGrad)">
+  <animate attributeName="width" from="0" to="${xpBarWidth}" dur="1.4s" fill="freeze"/>
 </rect>
 
-<text x="372" y="314" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">${nextLevel} XP TO LEVEL ${level + 1} · 1 CONTRIBUTION = 1 XP</text>
-<text x="932" y="314" text-anchor="end" fill="#A78BFA" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">${pet.nextAt ? `EVOLVE @ ${pet.nextAt}` : "MAX TIER"}</text>
-
-<!-- Bottom Card: 26-Week Contribution Activity Matrix -->
-<rect x="42" y="358" width="916" height="214" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
-<text x="68" y="384" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6">CONTRIBUTION MATRIX · LAST ${recent.length} DAYS</text>
-<g transform="translate(806 373)">
-  <text x="0" y="9" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Less</text>
-  <rect x="32" y="0" width="11" height="11" rx="2" fill="#111A2C" stroke="#1B2842" stroke-width="0.6"/>
-  <rect x="47" y="0" width="11" height="11" rx="2" fill="#0E4B63"/>
-  <rect x="62" y="0" width="11" height="11" rx="2" fill="#0B7A9E"/>
-  <rect x="77" y="0" width="11" height="11" rx="2" fill="#22D3EE"/>
-  <rect x="92" y="0" width="11" height="11" rx="2" fill="#A78BFA"/>
-  <text x="110" y="9" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">More</text>
-</g>
-${gridRects}
+<text x="372" y="312" fill="#94A3B8" font-family="${FONT_MONO}" font-size="11.5">${nextLevel} XP TO LEVEL ${level + 1} · 1 CONTRIBUTION = 1 XP</text>
+<text x="932" y="312" text-anchor="end" fill="#A78BFA" font-family="${FONT_MONO}" font-size="11.5">${pet.nextAt ? `EVOLVE @ ${pet.nextAt}` : "MAX TIER"}</text>
 </svg>`;
 
-const heroSvg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="heroTitle heroDesc">
-<title id="heroTitle">Aniket Agarwal - AI and Full-Stack Developer</title>
-<desc id="heroDesc">Hey, I'm Aniket Agarwal. Building intelligent systems. Engineering the future.</desc>
+/* ============================================================
+   4. 04-stack.svg — Orbiting Tech Stack Constellation
+   ============================================================ */
+const lanes = [
+  {
+    title: "LANGUAGES &amp; FRONTEND",
+    y: 108,
+    color: "#F59E0B",
+    dur: "38s",
+    items: [
+      { label: "C++", dot: "#38BDF8" },
+      { label: "Java", dot: "#F97316" },
+      { label: "Python", dot: "#FBBF24" },
+      { label: "JavaScript", dot: "#FACC15" },
+      { label: "TypeScript", dot: "#3B82F6" },
+      { label: "HTML5", dot: "#FB7185" },
+      { label: "CSS3", dot: "#22D3EE" },
+      { label: "React", dot: "#67E8F9" }
+    ]
+  },
+  {
+    title: "BACKEND &amp; AI",
+    y: 196,
+    color: "#22D3EE",
+    dur: "42s",
+    items: [
+      { label: "Node.js", dot: "#4ADE80" },
+      { label: "Express", dot: "#CBD5E1" },
+      { label: "FastAPI", dot: "#2DD4BF" },
+      { label: "LLMs", dot: "#A78BFA" },
+      { label: "AI Agents", dot: "#22D3EE" },
+      { label: "Gemini API", dot: "#38BDF8" },
+      { label: "Multi-Model", dot: "#FBBF24" }
+    ]
+  },
+  {
+    title: "CLOUD · INFRA &amp; TOOLS",
+    y: 284,
+    color: "#A78BFA",
+    dur: "36s",
+    items: [
+      { label: "Docker", dot: "#38BDF8" },
+      { label: "Cloudflare", dot: "#F97316" },
+      { label: "Linux", dot: "#FACC15" },
+      { label: "Git", dot: "#F43F5E" },
+      { label: "GitHub", dot: "#E2E8F0" },
+      { label: "VS Code", dot: "#3B82F6" }
+    ]
+  }
+];
+
+const renderLane = (lane, idx) => {
+  const count = lane.items.length;
+  const span = 880;
+  const startX = 60;
+  const step = span / count;
+  const chips = lane.items.map((item, i) => {
+    const cx = startX + step * i + step / 2;
+    const w = Math.max(76, item.label.length * 8.2 + 34);
+    const dy = (i % 2 === 0 ? -5 : 5);
+    const floatDur = (3.2 + (i % 4) * 0.5).toFixed(1);
+    return `<g transform="translate(${(cx - w / 2).toFixed(1)} ${(lane.y - 16).toFixed(1)})">
+      <animateTransform attributeName="transform" type="translate" additive="sum" values="0 ${dy}; 0 ${-dy}; 0 ${dy}" dur="${floatDur}s" repeatCount="indefinite"/>
+      <rect width="${w.toFixed(1)}" height="32" rx="16" fill="#0F172A" stroke="${item.dot}" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="15" cy="16" r="4.5" fill="${item.dot}" filter="url(#softGlow)"/>
+      <text x="27" y="20.5" fill="#F1F5F9" font-family="${FONT_SANS}" font-size="12.5" font-weight="600">${safe(item.label)}</text>
+    </g>`;
+  }).join("");
+
+  return `<g>
+    <text x="500" y="${lane.y - 34}" text-anchor="middle" fill="${lane.color}" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="2">${lane.title}</text>
+    <ellipse cx="500" cy="${lane.y}" rx="452" ry="20" fill="none" stroke="${lane.color}" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 6"/>
+    ${chips}
+  </g>`;
+};
+
+const stackSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="344" viewBox="0 0 1000 344" role="img" aria-labelledby="t d">
+<title id="t">Tech Stack Constellation</title>
+<desc id="d">Animated orbital lanes displaying languages, frontend, backend, AI, cloud, and developer tools.</desc>
+<defs>${sharedDefs}</defs>
+<rect width="1000" height="344" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="344" rx="22" fill="url(#glowCyan)"/>
+<rect width="1000" height="344" rx="22" fill="url(#glowViolet)"/>
+<text x="42" y="38" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="16" font-weight="700">Tech Stack</text>
+<text x="958" y="38" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="1.6">21 TOOLS · ALWAYS SHIPPING</text>
+${lanes.map(renderLane).join("")}
+</svg>`;
+
+/* ============================================================
+   5. 05-contributions.svg — Full-Year Heatmap + Animated Crane
+   ============================================================ */
+const yearWeeks = weeks.slice(-52);
+const hCell = 12.5;
+const hGap = 4;
+const hPitch = hCell + hGap;
+const hGridW = yearWeeks.length * hPitch - hGap;
+const hStartX = Math.round((1000 - hGridW) / 2);
+const hStartY = 200;
+
+const yearColor = n => {
+  if (n <= 0) return "#161F30";
+  if (n < 3) return "#0E4B63";
+  if (n < 6) return "#0EA5E9";
+  if (n < 10) return "#A3E635";
+  return "#F59E0B";
+};
+
+const monthLabels = [];
+let prevMonth = "";
+yearWeeks.forEach((w, wi) => {
+  const firstDay = w?.contributionDays?.[0];
+  if (!firstDay?.date) return;
+  const m = new Date(`${firstDay.date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+  if (m !== prevMonth) {
+    prevMonth = m;
+    monthLabels.push(`<text x="${(hStartX + wi * hPitch).toFixed(1)}" y="${hStartY - 12}" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${m}</text>`);
+  }
+});
+
+const heatCells = yearWeeks.map((w, wi) => {
+  const wDays = Array.isArray(w?.contributionDays) ? w.contributionDays : [];
+  return wDays.map((d, di) => {
+    const dt = new Date(`${d.date}T00:00:00Z`);
+    const row = dt.getUTCDay();
+    const x = (hStartX + wi * hPitch).toFixed(1);
+    const y = (hStartY + row * hPitch).toFixed(1);
+    const n = Number(d?.contributionCount ?? 0);
+    return `<rect x="${x}" y="${y}" width="${hCell}" height="${hCell}" rx="3" fill="${yearColor(n)}"><title>${safe(d.date)}: ${n} contribution${n === 1 ? "" : "s"}</title></rect>`;
+  }).join("");
+}).join("");
+
+const scannerEndX = (hStartX + Math.max(0, hGridW - 6)).toFixed(1);
+
+const contribSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="366" viewBox="0 0 1000 366" role="img" aria-labelledby="t d">
+<title id="t">Annual GitHub Contributions</title>
+<desc id="d">${total} total contributions, current streak ${streak} days, longest streak ${longestStreak} days.</desc>
 <defs>
-  <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#050811"/>
-    <stop offset="50%" stop-color="#081020"/>
-    <stop offset="100%" stop-color="#0B1126"/>
-  </linearGradient>
-  <radialGradient id="hGlow1" cx="18%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+  ${sharedDefs}
+  <linearGradient id="scanBeam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.75"/>
+    <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.35"/>
     <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="hGlow2" cx="85%" cy="80%" r="50%">
-    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
-    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="hAccent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#22D3EE"/>
-    <stop offset="50%" stop-color="#3B82F6"/>
-    <stop offset="100%" stop-color="#A78BFA"/>
   </linearGradient>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
-  </pattern>
 </defs>
 
-<rect width="1000" height="240" rx="22" fill="url(#hBg)" stroke="#1E293B" stroke-width="1"/>
-<rect width="1000" height="240" rx="22" fill="url(#grid)"/>
-<rect width="1000" height="240" rx="22" fill="url(#hGlow1)"/>
-<rect width="1000" height="240" rx="22" fill="url(#hGlow2)"/>
+<rect width="1000" height="366" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="366" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="366" rx="22" fill="url(#glowCyan)"/>
 
-<!-- Minimal status pill -->
-<rect x="420" y="38" width="160" height="26" rx="13" fill="#0A1324" stroke="#1E3A5F" stroke-width="1"/>
-<circle cx="438" cy="51" r="3.5" fill="#22D3EE">
-  <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
+<!-- Top 3 KPI Strip -->
+<g font-family="${FONT_SANS}">
+  <!-- Total Contributions -->
+  <text x="175" y="66" text-anchor="middle" fill="#F8FAFC" font-size="38" font-weight="800">${total.toLocaleString("en-US")}</text>
+  <text x="175" y="88" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="600">Total Contributions</text>
+  <text x="175" y="106" text-anchor="middle" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">${safe(yearRange)}</text>
+
+  <!-- Center Streak Ring -->
+  <circle cx="500" cy="60" r="38" fill="none" stroke="#1E293B" stroke-width="4.5"/>
+  <circle cx="500" cy="60" r="38" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-dasharray="195 45" stroke-linecap="round" filter="url(#softGlow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 500 60" to="360 500 60" dur="14s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="500" cy="22" r="5" fill="#FBBF24" filter="url(#softGlow)"/>
+  <text x="500" y="71" text-anchor="middle" fill="#F8FAFC" font-size="30" font-weight="800">${streak}</text>
+  <text x="500" y="116" text-anchor="middle" fill="#FBBF24" font-size="13" font-weight="700">Current Streak</text>
+  <text x="500" y="133" text-anchor="middle" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">${safe(streakRange)}</text>
+
+  <!-- Longest Streak -->
+  <text x="825" y="66" text-anchor="middle" fill="#F8FAFC" font-size="38" font-weight="800">${longestStreak}</text>
+  <text x="825" y="88" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="600">Longest Streak</text>
+  <text x="825" y="106" text-anchor="middle" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">consecutive days</text>
+</g>
+
+<!-- Full Year Grid Panel -->
+<rect x="34" y="150" width="932" height="194" rx="16" fill="#090F1E" stroke="#1E293B" stroke-width="1"/>
+<text x="58" y="176" fill="#E2E8F0" font-family="${FONT_SANS}" font-size="14" font-weight="700">contributions in the last year</text>
+
+<!-- Day Labels -->
+<g fill="#475569" font-family="${FONT_MONO}" font-size="9.5">
+  <text x="${hStartX - 28}" y="${hStartY + 1 * hPitch + 10}">Mon</text>
+  <text x="${hStartX - 28}" y="${hStartY + 3 * hPitch + 10}">Wed</text>
+  <text x="${hStartX - 28}" y="${hStartY + 5 * hPitch + 10}">Fri</text>
+</g>
+
+${monthLabels.join("")}
+${heatCells}
+
+<!-- Animated Crane / Scanner Sweeping the Year -->
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0; ${(Number(scannerEndX) - hStartX).toFixed(1)} 0; 0 0" dur="12s" repeatCount="indefinite"/>
+  <rect x="${hStartX}" y="${hStartY - 2}" width="12" height="${7 * hPitch}" rx="4" fill="url(#scanBeam)" opacity="0.45"/>
+  <rect x="${hStartX - 4}" y="${hStartY - 12}" width="20" height="7" rx="3.5" fill="#FBBF24" filter="url(#softGlow)"/>
+</g>
+
+<!-- Legend -->
+<g transform="translate(806 326)">
+  <text x="0" y="9" fill="#64748B" font-family="${FONT_MONO}" font-size="10">Less</text>
+  <rect x="32" y="0" width="11" height="11" rx="2" fill="#161F30"/>
+  <rect x="47" y="0" width="11" height="11" rx="2" fill="#0E4B63"/>
+  <rect x="62" y="0" width="11" height="11" rx="2" fill="#0EA5E9"/>
+  <rect x="77" y="0" width="11" height="11" rx="2" fill="#A3E635"/>
+  <rect x="92" y="0" width="11" height="11" rx="2" fill="#F59E0B"/>
+  <text x="110" y="9" fill="#64748B" font-family="${FONT_MONO}" font-size="10">More</text>
+</g>
+</svg>`;
+
+/* ============================================================
+   6. 06-activity-trophies.svg — Mountain Area Chart + Trophy Cabinet
+   ============================================================ */
+const chartDays = days.slice(-60);
+const maxDayCount = Math.max(1, ...chartDays.map(d => Number(d?.contributionCount ?? 0)));
+const cLeft = 64, cRight = 936, cTop = 58, cBottom = 178;
+const cW = cRight - cLeft;
+const cH = cBottom - cTop;
+
+let peakIdx = 0;
+let peakVal = 0;
+const pts = chartDays.map((d, i) => {
+  const n = Number(d?.contributionCount ?? 0);
+  if (n >= peakVal) { peakVal = n; peakIdx = i; }
+  const x = cLeft + (chartDays.length > 1 ? (i / (chartDays.length - 1)) * cW : cW / 2);
+  const y = cBottom - (n / maxDayCount) * cH;
+  return { x, y, n, date: d?.date || "" };
+});
+
+const linePath = pts.length > 0
+  ? pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
+  : `M${cLeft},${cBottom} L${cRight},${cBottom}`;
+const areaPath = pts.length > 0
+  ? `${linePath} L${cRight},${cBottom} L${cLeft},${cBottom} Z`
+  : `M${cLeft},${cBottom} L${cRight},${cBottom} Z`;
+const peakPt = pts[peakIdx] || { x: cLeft + cW / 2, y: cBottom, n: 0, date: "" };
+
+const trophies = [
+  { label: "Commits", value: `${total}`, raw: total, th: [25, 100, 250, 500] },
+  { label: "Best Streak", value: `${longestStreak}d`, raw: longestStreak, th: [3, 7, 14, 30] },
+  { label: "Active Weeks", value: `${activeWeeks}w`, raw: activeWeeks, th: [4, 12, 24, 40] },
+  { label: "Repositories", value: `${repoCount}`, raw: repoCount, th: [3, 8, 15, 30] },
+  { label: "Dev Level", value: `Lv.${level}`, raw: level, th: [2, 5, 10, 20] },
+  { label: "Pet Tier", value: pet.stage, raw: pet.tier, th: [1, 2, 3, 4] }
+];
+
+const trophyCards = trophies.map((t, i) => {
+  const tier = getTrophyTier(t.raw, t.th);
+  const cx = 114 + i * 154;
+  return `<g transform="translate(${cx} 252)">
+    <!-- Subtle shelf glow -->
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="${tier.glow}" opacity="0.22" filter="url(#softGlow)"/>
+    <!-- Cup trophy vector -->
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="${tier.color}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="${tier.color}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="${tier.color}" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="${tier.color}"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="${tier.color}" opacity="0.9"/>
+      <!-- Rank badge inside cup -->
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="${FONT_MONO}" font-size="14" font-weight="800">${tier.rank}</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="12.5" font-weight="700">${safe(t.value)}</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(t.label)}</text>
+  </g>`;
+}).join("");
+
+const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-labelledby="t d">
+<title id="t">Contribution Activity and Trophy Cabinet</title>
+<desc id="d">Last 60 days contribution activity peaks and real-data achievement trophy cabinet.</desc>
+<defs>
+  ${sharedDefs}
+  <linearGradient id="peakArea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.88"/>
+    <stop offset="55%" stop-color="#F97316" stop-opacity="0.38"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.04"/>
+  </linearGradient>
+  <linearGradient id="peakStroke" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#FBBF24"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+</defs>
+
+<rect width="1000" height="414" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="414" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="414" rx="22" fill="url(#glowViolet)"/>
+
+<!-- Top Half: Activity Area Graph -->
+<text x="42" y="38" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="16" font-weight="700">Contribution Activity</text>
+<text x="958" y="38" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="1.4">LAST ${chartDays.length} DAYS</text>
+
+<!-- Gridlines -->
+<line x1="${cLeft}" y1="${cTop}" x2="${cRight}" y2="${cTop}" stroke="#1E293B" stroke-dasharray="3 5"/>
+<line x1="${cLeft}" y1="${Math.round((cTop + cBottom) / 2)}" x2="${cRight}" y2="${Math.round((cTop + cBottom) / 2)}" stroke="#1E293B" stroke-dasharray="3 5"/>
+<line x1="${cLeft}" y1="${cBottom}" x2="${cRight}" y2="${cBottom}" stroke="#334155" stroke-width="1.2"/>
+
+<!-- Area & Stroke -->
+<path d="${areaPath}" fill="url(#peakArea)"/>
+<path d="${linePath}" fill="none" stroke="url(#peakStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+<!-- Peak Marker -->
+<circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="5" fill="#FBBF24" filter="url(#softGlow)">
+  <animate attributeName="r" values="4.5;7.5;4.5" dur="2.4s" repeatCount="indefinite"/>
 </circle>
-<text x="450" y="55" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" letter-spacing="1.4">AI / FULL-STACK</text>
+<rect x="${Math.min(820, Math.max(64, peakPt.x - 48)).toFixed(1)}" y="${Math.max(26, peakPt.y - 30).toFixed(1)}" width="96" height="22" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="1"/>
+<text x="${(Math.min(820, Math.max(64, peakPt.x - 48)) + 48).toFixed(1)}" y="${(Math.max(26, peakPt.y - 30) + 14.5).toFixed(1)}" text-anchor="middle" fill="#FBBF24" font-family="${FONT_MONO}" font-size="10" font-weight="700">PEAK: ${peakPt.n}</text>
 
-<!-- Main heading -->
-<text x="500" y="128" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1">Hey, I&apos;m Aniket Agarwal.</text>
+<!-- Date axis ticks -->
+<text x="${cLeft}" y="${cBottom + 18}" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(formatShortDate(chartDays[0]?.date))}</text>
+<text x="${Math.round((cLeft + cRight) / 2)}" y="${cBottom + 18}" text-anchor="middle" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(formatShortDate(chartDays[Math.floor(chartDays.length / 2)]?.date))}</text>
+<text x="${cRight}" y="${cBottom + 18}" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(formatShortDate(chartDays[chartDays.length - 1]?.date))}</text>
 
-<!-- Subtitle -->
-<text x="500" y="168" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="400">Building intelligent systems. Engineering the future.</text>
-
-<!-- Subtle gradient accent bar -->
-<rect x="380" y="198" width="240" height="3" rx="1.5" fill="url(#hAccent)">
-  <animate attributeName="opacity" values="0.65;1;0.65" dur="3.8s" repeatCount="indefinite"/>
-</rect>
+<!-- Bottom Half: Trophy Cabinet -->
+<line x1="42" y1="216" x2="958" y2="216" stroke="#1E293B" stroke-width="1"/>
+<text x="42" y="246" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="15.5" font-weight="700">Trophy Cabinet</text>
+<text x="958" y="246" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">RANKED FROM LIVE DATA · D → S</text>
+${trophyCards}
 </svg>`;
 
 await mkdir("dist", { recursive: true });
-await writeFile("dist/dashboard.svg", dashboardSvg, "utf8");
-await writeFile("dist/hero.svg", heroSvg, "utf8");
-console.log(`Generated hero.svg and dashboard.svg (${source}): ${total} contributions, ${streak} day streak, level ${level}, stage ${pet.stage}`);
+await Promise.all([
+  writeFile("dist/01-hero.svg", heroSvg, "utf8"),
+  writeFile("dist/02-about.svg", aboutSvg, "utf8"),
+  writeFile("dist/03-dashboard.svg", dashboardSvg, "utf8"),
+  writeFile("dist/04-stack.svg", stackSvg, "utf8"),
+  writeFile("dist/05-contributions.svg", contribSvg, "utf8"),
+  writeFile("dist/06-activity-trophies.svg", activityTrophiesSvg, "utf8"),
+  writeFile("dist/dashboard.svg", dashboardSvg, "utf8"),
+  writeFile("dist/hero.svg", heroSvg, "utf8")
+]);
+
+console.log(`Generated full 6-card animated SVG suite (${source}): ${total} contributions, ${streak}d streak (best ${longestStreak}d), ${followers} followers, ${repoCount} repos, avatar=${avatarUri ? "embedded" : "monogram"}, pet=${pet.stage}`);

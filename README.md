@@ -1,50 +1,34 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/hero.svg?v=2" width="100%" alt="Hey, I'm Aniket Agarwal. Building intelligent systems. Engineering the future." />
+<!-- Card 1: Animated Radial Visualizer Hero + Real Avatar -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/01-hero.svg?v=3" width="100%" alt="Aniket Agarwal — AI &amp; Full-Stack Developer" />
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=680&lines=AI+%26+Full-Stack+Developer;Exploring+LLMs+%26+AI+Agents;Building+Intelligent+Applications;Software+Engineering+Enthusiast" alt="Role highlights" />
+<!-- Card 2: Interactive Chat Intro -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/02-about.svg?v=3" width="100%" alt="About Aniket Agarwal — Interactive Chat Introduction" />
 
 <br/>
 
-<a href="https://github.com/Aniketagr07">GitHub</a> &nbsp;·&nbsp;
-<a href="https://github.com/Aniketagr07?tab=repositories">Repositories</a> &nbsp;·&nbsp;
-<a href="https://github.com/Aniketagr07/Multi_Model_AI_Agent">OmniAI</a> &nbsp;·&nbsp;
-<a href="https://github.com/shivampatilck-1010/cortex-code-platform">Cortex</a> &nbsp;·&nbsp;
-<a href="https://github.com/Aniketagr07/Portfolio">Portfolio</a>
+<!-- Card 3: Evolving Byte Code Pet + XP & Level System -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/03-dashboard.svg?v=3" width="100%" alt="Byte Code Pet Companion, Level, XP Progression &amp; Live Developer Metrics" />
+
+<br/>
+
+<!-- Card 4: Orbiting Tech Stack Constellation -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/04-stack.svg?v=3" width="100%" alt="Technology Stack — Languages, Frontend, Backend, AI, Cloud &amp; Tools" />
+
+<br/>
+
+<!-- Card 5: Full-Year Contribution Matrix + Animated Scanner -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/05-contributions.svg?v=3" width="100%" alt="Annual GitHub Contribution Matrix, Current Streak &amp; Longest Streak" />
+
+<br/>
+
+<!-- Card 6: Contribution Activity Peaks + Bespoke Trophy Cabinet -->
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg?v=3" width="100%" alt="Contribution Activity Graph &amp; Live Trophy Cabinet" />
 
 </div>
-
-<br/>
-
-<!-- Automated command center generated daily by .github/workflows/developer-dashboard.yml -->
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/dashboard.svg?v=2" width="100%" alt="Gamified developer dashboard with evolving Code Pet Byte, live GitHub contributions, streak, XP, level and activity matrix" />
-</div>
-
-<p align="center">
-  <sub>Live data updated daily via GitHub Actions &nbsp;·&nbsp; <strong>Byte</strong> evolves as contributions grow: <code>SEED</code> → <code>SPARK</code> (100) → <code>PULSE</code> (250) → <code>NEXUS</code> (450)</sub>
-</p>
-
-<br/>
-
-### About
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>What I Build &amp; Explore</strong>
-      <br/><br/>
-      I build AI-powered applications and developer tools that connect modern language models with clean, practical software. Currently exploring <strong>LLMs</strong>, <strong>AI agents</strong>, <strong>multi-model orchestration</strong>, and strong <strong>data structures &amp; algorithms</strong> foundations.
-    </td>
-    <td width="50%" valign="top">
-      <strong>Engineering Focus &amp; Collaboration</strong>
-      <br/><br/>
-      Comfortable working across <strong>C++</strong>, <strong>Java</strong>, <strong>Python</strong>, and modern web stacks. Open to collaborating on open-source tooling, AI workflows, and ambitious full-stack projects.
-    </td>
-  </tr>
-</table>
 
 <br/>
 
@@ -64,7 +48,7 @@
     <td width="50%" valign="top">
       <strong><a href="https://github.com/Aniketagr07/Multi_Model_AI_Agent">OmniAI</a></strong>
       <br/>
-      <sub>Multi-Model AI Agent · JavaScript / React / FastAPI</sub>
+      <sub>Multi-Model AI Agent · React / FastAPI</sub>
       <br/><br/>
       Intelligent multi-model AI chatbot enabling unified conversations across multiple LLMs, side-by-side model comparison, and intelligent model routing.
       <br/><br/>
@@ -115,89 +99,25 @@
 
 <br/>
 
-### Technology Stack
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <strong>Programming Languages</strong>
-      <br/><br/>
-      <img src="https://skillicons.dev/icons?i=cpp,java,python,js,ts" height="32" alt="C++, Java, Python, JavaScript, TypeScript" />
-    </td>
-    <td width="33%" valign="top">
-      <strong>Frontend Development</strong>
-      <br/><br/>
-      <img src="https://skillicons.dev/icons?i=html,css,react" height="32" alt="HTML, CSS, React" />
-    </td>
-    <td width="33%" valign="top">
-      <strong>Backend Development</strong>
-      <br/><br/>
-      <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi" height="32" alt="Node.js, Express, FastAPI" />
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <strong>AI &amp; Machine Learning</strong>
-      <br/><br/>
-      <code>LLMs</code> &nbsp;<code>AI Agents</code> &nbsp;<code>Gemini</code><br/>
-      <code>Multi-Model</code> &nbsp;<code>Local Models</code>
-    </td>
-    <td width="33%" valign="top">
-      <strong>Databases &amp; Cloud</strong>
-      <br/><br/>
-      <img src="https://skillicons.dev/icons?i=cloudflare,docker,linux" height="32" alt="Cloudflare, Docker, Linux" />
-    </td>
-    <td width="33%" valign="top">
-      <strong>Developer Tools</strong>
-      <br/><br/>
-      <img src="https://skillicons.dev/icons?i=git,github,vscode" height="32" alt="Git, GitHub, VS Code" />
-    </td>
-  </tr>
-</table>
-
-<br/>
-
-### GitHub Analytics
-
-<div align="center">
-  <img height="155" src="https://github-readme-stats.vercel.app/api?username=Aniketagr07&show_icons=true&bg_color=0A1120&title_color=38BDF8&text_color=CBD5E1&icon_color=22D3EE&border_color=1E293B&rank_icon=github" alt="GitHub statistics" />
-  &nbsp;&nbsp;
-  <img height="155" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aniketagr07&layout=compact&bg_color=0A1120&title_color=38BDF8&text_color=CBD5E1&border_color=1E293B&langs_count=6" alt="Most-used languages" />
-  <br/><br/>
-  <img src="https://streak-stats.demolab.com?user=Aniketagr07&background=0A1120&border=1E293B&stroke=1E293B&ring=22D3EE&fire=A78BFA&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B" width="58%" alt="GitHub contribution streak" />
-</div>
-
-<br/>
-
-### Achievements
-
 <details>
-<summary><strong>Developer Milestones &amp; Pet Evolution</strong></summary>
-<br/>
-
-| Stage | Contribution Milestone | Visual Form |
-|---|---|---|
-| `SEED` | `0 – 99` contributions | Core bot chassis &amp; digital visor |
-| `SPARK` | `100 – 249` contributions | Halo orbit ring &amp; glowing antenna |
-| `PULSE` | `250 – 449` contributions | Dual cyan/violet orbit rings &amp; wing fins |
-| `NEXUS` | `450+` contributions | Rotating aura ring &amp; violet crown |
-
-</details>
-
-<details>
-<summary><strong>GitHub Trophies</strong></summary>
-<br/>
-<div align="center">
-  <img src="https://github-trophies.vercel.app/?username=Aniketagr07&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=4" width="90%" alt="GitHub trophies" />
-</div>
-</details>
-
-<details>
-<summary><strong>Contribution Snake</strong></summary>
+<summary><strong>Contribution Snake Animation</strong></summary>
 <br/>
 <div align="center">
   <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
 </div>
+</details>
+
+<details>
+<summary><strong>Pet Evolution Milestones (Byte)</strong></summary>
+<br/>
+
+| Stage | Milestone | Visual Evolution |
+|---|---|---|
+| `SEED` | `0 – 99` contributions | Core bot chassis &amp; digital visor |
+| `SPARK` | `100 – 249` contributions | Halo orbit ring &amp; glowing antenna |
+| `PULSE` | `250 – 449` contributions | Dual cyan/violet orbit rings &amp; wing fins |
+| `NEXUS` | `450+` contributions | Rotating aura ring &amp; gold crown |
+
 </details>
 
 <br/>
@@ -206,8 +126,24 @@
 
 <div align="center">
 
-<sub><strong>Building ideas into reality, one commit at a time.</strong></sub>
-<br/>
-<sub><a href="https://github.com/Aniketagr07">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/Aniketagr07?tab=repositories">Projects</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/">LinkedIn</a></sub>
+<a href="https://github.com/Aniketagr07">
+  <img src="https://img.shields.io/badge/GitHub-0B1120?style=for-the-badge&logo=github&logoColor=22D3EE" alt="GitHub" />
+</a>
+&nbsp;
+<a href="https://github.com/Aniketagr07?tab=repositories">
+  <img src="https://img.shields.io/badge/Projects-0B1120?style=for-the-badge&logo=githubactions&logoColor=FBBF24" alt="Projects" />
+</a>
+&nbsp;
+<a href="https://github.com/Aniketagr07/Portfolio">
+  <img src="https://img.shields.io/badge/Portfolio-0B1120?style=for-the-badge&logo=vercel&logoColor=A78BFA" alt="Portfolio" />
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/">
+  <img src="https://img.shields.io/badge/LinkedIn-0B1120?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
+</a>
+
+<br/><br/>
+
+<sub><strong>Thanks for stopping by — let&apos;s build something that scales.</strong></sub>
 
 </div>

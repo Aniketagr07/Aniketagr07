@@ -870,11 +870,11 @@ ${heatCells}
 </svg>`;
 
 /* ============================================================
-   6. 06-activity-trophies.svg — Mountain Area Chart + Trophy Cabinet
+   6. 06-activity-trophies.svg — Interactive Area Chart + Trophy Cabinet
    ============================================================ */
 const chartDays = days.slice(-60);
 const maxDayCount = Math.max(1, ...chartDays.map(d => Number(d?.contributionCount ?? 0)));
-const cLeft = 64, cRight = 936, cTop = 58, cBottom = 178;
+const cLeft = 64, cRight = 936, cTop = 86, cBottom = 200;
 const cW = cRight - cLeft;
 const cH = cBottom - cTop;
 
@@ -895,6 +895,55 @@ const areaPath = pts.length > 0
   ? `${linePath} L${cRight},${cBottom} L${cLeft},${cBottom} Z`
   : `M${cLeft},${cBottom} L${cRight},${cBottom} Z`;
 const peakPt = pts[peakIdx] || { x: cLeft + cW / 2, y: cBottom, n: 0, date: "" };
+const peakDateLabel = formatShortDate(peakPt.date) || "Peak";
+
+// Build animated SMIL scanner path values (works inside GitHub README <img>!).
+const scanDur = "18s";
+const scanXValues = pts.map(p => p.x.toFixed(1)).join(";");
+const scanYValues = pts.map(p => p.y.toFixed(1)).join(";");
+const scanKeyTimes = pts.length > 1
+  ? pts.map((_, i) => (i / (pts.length - 1)).toFixed(4)).join(";")
+  : "0";
+
+// Live changing readout synced to scanner (shows Date + Contribution count as needle sweeps!).
+const readoutLayers = pts.map((p, i) => {
+  const tStart = pts.length > 1 ? i / (pts.length - 1) : 0;
+  const tEnd = pts.length > 1 ? (i + 1) / (pts.length - 1) : 1;
+  const opVals = i === 0
+    ? `1;1;0;0`
+    : i === pts.length - 1
+      ? `0;0;1;1`
+      : `0;0;1;1;0;0`;
+  const opTimes = i === 0
+    ? `0;${Math.min(0.9999, tEnd).toFixed(4)};${Math.min(1, tEnd + 0.0001).toFixed(4)};1`
+    : i === pts.length - 1
+      ? `0;${Math.max(0, tStart - 0.0001).toFixed(4)};${tStart.toFixed(4)};1`
+      : `0;${Math.max(0, tStart - 0.0001).toFixed(4)};${tStart.toFixed(4)};${Math.min(0.9998, tEnd - 0.0001).toFixed(4)};${Math.min(0.9999, tEnd).toFixed(4)};1`;
+  const label = `${formatShortDate(p.date)} · ${p.n} contrib${p.n === 1 ? "" : "s"}`;
+  return `<text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="${FONT_MONO}" font-size="11" font-weight="700" opacity="0">
+    ${safe(label)}
+    <animate attributeName="opacity" calcMode="discrete" values="${opVals}" keyTimes="${opTimes}" dur="${scanDur}" repeatCount="indefinite"/>
+  </text>`;
+}).join("");
+
+// Real CSS :hover interactive columns + <title> tooltips (active when opened directly in a browser tab).
+const sliceW = chartDays.length > 0 ? cW / chartDays.length : cW;
+const hoverSlices = pts.map(p => {
+  const rx = (p.x - sliceW / 2).toFixed(1);
+  const tipX = Math.min(cRight - 134, Math.max(cLeft, p.x - 67)).toFixed(1);
+  const tipY = Math.max(cTop - 30, p.y - 42).toFixed(1);
+  const label = `${formatShortDate(p.date)}: ${p.n}`;
+  return `<g class="day-pt">
+    <title>${safe(p.date)}: ${p.n} contribution${p.n === 1 ? "" : "s"}</title>
+    <rect x="${rx}" y="${cTop - 8}" width="${sliceW.toFixed(1)}" height="${cH + 16}" fill="transparent"/>
+    <line class="hl" x1="${p.x.toFixed(1)}" y1="${cTop}" x2="${p.x.toFixed(1)}" y2="${cBottom}" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="${tipX}" y="${tipY}" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="${(Number(tipX) + 67).toFixed(1)}" y="${(Number(tipY) + 15.5).toFixed(1)}" text-anchor="middle" fill="#F8FAFC" font-family="${FONT_MONO}" font-size="10.5" font-weight="700">${safe(label)}</text>
+    </g>
+  </g>`;
+}).join("");
 
 const trophies = [
   { label: "Commits", value: `${total}`, raw: total, th: [25, 100, 250, 500] },
@@ -908,17 +957,14 @@ const trophies = [
 const trophyCards = trophies.map((t, i) => {
   const tier = getTrophyTier(t.raw, t.th);
   const cx = 114 + i * 154;
-  return `<g transform="translate(${cx} 252)">
-    <!-- Subtle shelf glow -->
+  return `<g transform="translate(${cx} 274)">
     <ellipse cx="0" cy="108" rx="44" ry="8" fill="${tier.glow}" opacity="0.22" filter="url(#softGlow)"/>
-    <!-- Cup trophy vector -->
     <g>
       <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="${tier.color}" stroke-width="3" stroke-linecap="round"/>
       <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="${tier.color}" stroke-width="3" stroke-linecap="round"/>
       <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="${tier.color}" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
       <rect x="-5" y="62" width="10" height="16" rx="2" fill="${tier.color}"/>
       <rect x="-19" y="78" width="38" height="9" rx="3" fill="${tier.color}" opacity="0.9"/>
-      <!-- Rank badge inside cup -->
       <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="${FONT_MONO}" font-size="14" font-weight="800">${tier.rank}</text>
     </g>
     <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="12.5" font-weight="700">${safe(t.value)}</text>
@@ -927,9 +973,13 @@ const trophyCards = trophies.map((t, i) => {
 }).join("");
 
 const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="t d">
 <title id="t">Contribution Activity and Trophy Cabinet</title>
-<desc id="d">Last 60 days contribution activity peaks and real-data achievement trophy cabinet.</desc>
+<desc id="d">Last 60 days contribution activity peaks (live scanner + hover tooltips) and real-data trophy cabinet.</desc>
+<style>
+  .day-pt .hl { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .day-pt:hover .hl { opacity: 1; }
+</style>
 <defs>
   ${sharedDefs}
   <linearGradient id="peakArea" x1="0" y1="0" x2="0" y2="1">
@@ -944,13 +994,21 @@ const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
   </linearGradient>
 </defs>
 
-<rect width="1000" height="414" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
-<rect width="1000" height="414" rx="22" fill="url(#glowAmber)"/>
-<rect width="1000" height="414" rx="22" fill="url(#glowViolet)"/>
+<rect width="1000" height="436" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="436" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="436" rx="22" fill="url(#glowViolet)"/>
 
-<!-- Top Half: Activity Area Graph -->
-<text x="42" y="38" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="16" font-weight="700">Contribution Activity</text>
-<text x="958" y="38" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5" letter-spacing="1.4">LAST ${chartDays.length} DAYS</text>
+<!-- Top Header (Cleanly spaced — ZERO overlap with Peak badge!) -->
+<text x="42" y="42" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="16" font-weight="700">Contribution Activity</text>
+<text x="220" y="41" fill="#64748B" font-family="${FONT_MONO}" font-size="10.5">LAST ${chartDays.length} DAYS · PEAK ${peakPt.n} (${safe(peakDateLabel)})</text>
+
+<!-- Live Auto-Updating Readout Pill (works inside README <img>!) -->
+<rect x="628" y="24" width="192" height="28" rx="14" fill="#0B1628" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1"/>
+${readoutLayers}
+
+<!-- Open Hover Mode Pill -->
+<rect x="832" y="24" width="126" height="28" rx="14" fill="#151E32" stroke="#1E293B" stroke-width="1"/>
+<text x="895" y="42" text-anchor="middle" fill="#94A3B8" font-family="${FONT_MONO}" font-size="10">HOVER MODE ↗</text>
 
 <!-- Gridlines -->
 <line x1="${cLeft}" y1="${cTop}" x2="${cRight}" y2="${cTop}" stroke="#1E293B" stroke-dasharray="3 5"/>
@@ -961,12 +1019,23 @@ const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
 <path d="${areaPath}" fill="url(#peakArea)"/>
 <path d="${linePath}" fill="none" stroke="url(#peakStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 
-<!-- Peak Marker -->
-<circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="5" fill="#FBBF24" filter="url(#softGlow)">
-  <animate attributeName="r" values="4.5;7.5;4.5" dur="2.4s" repeatCount="indefinite"/>
+<!-- Peak Dot -->
+<circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.5" fill="#FBBF24" filter="url(#softGlow)">
+  <animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/>
 </circle>
-<rect x="${Math.min(820, Math.max(64, peakPt.x - 48)).toFixed(1)}" y="${Math.max(26, peakPt.y - 30).toFixed(1)}" width="96" height="22" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="1"/>
-<text x="${(Math.min(820, Math.max(64, peakPt.x - 48)) + 48).toFixed(1)}" y="${(Math.max(26, peakPt.y - 30) + 14.5).toFixed(1)}" text-anchor="middle" fill="#FBBF24" font-family="${FONT_MONO}" font-size="10" font-weight="700">PEAK: ${peakPt.n}</text>
+
+<!-- Animated Live Scanner Needle + Dot synced with top readout pill -->
+<line x1="${cLeft}" y1="${cTop}" x2="${cLeft}" y2="${cBottom}" stroke="#22D3EE" stroke-width="1.3" stroke-opacity="0.7" stroke-dasharray="3 3">
+  <animate attributeName="x1" values="${scanXValues}" keyTimes="${scanKeyTimes}" dur="${scanDur}" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="${scanXValues}" keyTimes="${scanKeyTimes}" dur="${scanDur}" repeatCount="indefinite"/>
+</line>
+<circle cx="${cLeft}" cy="${cBottom}" r="5.5" fill="#22D3EE" stroke="#050811" stroke-width="1.8" filter="url(#softGlow)">
+  <animate attributeName="cx" values="${scanXValues}" keyTimes="${scanKeyTimes}" dur="${scanDur}" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="${scanYValues}" keyTimes="${scanKeyTimes}" dur="${scanDur}" repeatCount="indefinite"/>
+</circle>
+
+<!-- Interactive Hover Slices (active when opened in a browser tab) -->
+${hoverSlices}
 
 <!-- Date axis ticks -->
 <text x="${cLeft}" y="${cBottom + 18}" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(formatShortDate(chartDays[0]?.date))}</text>
@@ -974,9 +1043,9 @@ const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
 <text x="${cRight}" y="${cBottom + 18}" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(formatShortDate(chartDays[chartDays.length - 1]?.date))}</text>
 
 <!-- Bottom Half: Trophy Cabinet -->
-<line x1="42" y1="216" x2="958" y2="216" stroke="#1E293B" stroke-width="1"/>
-<text x="42" y="246" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="15.5" font-weight="700">Trophy Cabinet</text>
-<text x="958" y="246" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">RANKED FROM LIVE DATA · D → S</text>
+<line x1="42" y1="238" x2="958" y2="238" stroke="#1E293B" stroke-width="1"/>
+<text x="42" y="268" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="15.5" font-weight="700">Trophy Cabinet</text>
+<text x="958" y="268" text-anchor="end" fill="#64748B" font-family="${FONT_MONO}" font-size="10" letter-spacing="1.4">RANKED FROM LIVE DATA · D → S</text>
 ${trophyCards}
 </svg>`;
 

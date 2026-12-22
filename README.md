@@ -26,7 +26,9 @@
 <br/>
 
 <!-- Card 6: Contribution Activity Peaks + Bespoke Trophy Cabinet -->
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg?v=51193974529-1" width="100%" alt="Contribution Activity Graph &amp; Live Trophy Cabinet" />
+<a href="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/06-activity-trophies.svg?v=51193974529-1" width="100%" alt="Contribution Activity Graph &amp; Live Trophy Cabinet" />
+</a>
 
 </div>
 

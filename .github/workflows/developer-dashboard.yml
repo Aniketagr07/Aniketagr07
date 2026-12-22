@@ -44,6 +44,7 @@ jobs:
       - name: Validate generated SVG XML
         run: |
           python3 -c "import xml.etree.ElementTree as ET, sys; [ET.parse(p) for p in sys.argv[1:]]; print('All SVG files are valid XML')" \
+            dist/hero.svg \
             dist/dashboard.svg \
             dist/github-contribution-grid-snake.svg \
             dist/github-contribution-grid-snake-dark.svg

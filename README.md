@@ -80,29 +80,6 @@
 
 <br/>
 
-<details>
-<summary><strong>Contribution Snake Animation</strong></summary>
-<br/>
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
-</div>
-</details>
-
-<details>
-<summary><strong>Pet Evolution Milestones (Byte)</strong></summary>
-<br/>
-
-| Stage | Milestone | Visual Evolution |
-|---|---|---|
-| `SEED` | `0 – 99` contributions | Core bot chassis &amp; digital visor |
-| `SPARK` | `100 – 249` contributions | Halo orbit ring &amp; glowing antenna |
-| `PULSE` | `250 – 449` contributions | Dual cyan/violet orbit rings &amp; wing fins |
-| `NEXUS` | `450+` contributions | Rotating aura ring &amp; gold crown |
-
-</details>
-
-<br/>
-
 ---
 
 <div align="center">

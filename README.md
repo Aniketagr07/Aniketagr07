@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/hero.svg" width="100%" alt="Hey, I'm Aniket Agarwal. Building intelligent systems. Engineering the future." />
+<img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/hero.svg?v=2" width="100%" alt="Hey, I'm Aniket Agarwal. Building intelligent systems. Engineering the future." />
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=520&lines=AI+%26+Full-Stack+Developer;Exploring+LLMs+%26+AI+Agents;Building+Intelligent+Applications;Software+Engineering+Enthusiast" alt="Role highlights" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=680&lines=AI+%26+Full-Stack+Developer;Exploring+LLMs+%26+AI+Agents;Building+Intelligent+Applications;Software+Engineering+Enthusiast" alt="Role highlights" />
 
 <br/>
 
@@ -20,7 +20,7 @@
 
 <!-- Automated command center generated daily by .github/workflows/developer-dashboard.yml -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/dashboard.svg" width="100%" alt="Gamified developer dashboard with evolving Code Pet Byte, live GitHub contributions, streak, XP, level and activity matrix" />
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/dashboard.svg?v=2" width="100%" alt="Gamified developer dashboard with evolving Code Pet Byte, live GitHub contributions, streak, XP, level and activity matrix" />
 </div>
 
 <p align="center">
@@ -139,8 +139,8 @@
     <td width="33%" valign="top">
       <strong>AI &amp; Machine Learning</strong>
       <br/><br/>
-      <code>LLMs</code> &nbsp;<code>AI Agents</code> &nbsp;<code>Gemini API</code><br/>
-      <code>Multi-Model Routing</code> &nbsp;<code>Local Models</code>
+      <code>LLMs</code> &nbsp;<code>AI Agents</code> &nbsp;<code>Gemini</code><br/>
+      <code>Multi-Model</code> &nbsp;<code>Local Models</code>
     </td>
     <td width="33%" valign="top">
       <strong>Databases &amp; Cloud</strong>
@@ -188,7 +188,7 @@
 <summary><strong>GitHub Trophies</strong></summary>
 <br/>
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Aniketagr07&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=4" width="90%" alt="GitHub trophies" />
+  <img src="https://github-trophies.vercel.app/?username=Aniketagr07&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=4" width="90%" alt="GitHub trophies" />
 </div>
 </details>
 

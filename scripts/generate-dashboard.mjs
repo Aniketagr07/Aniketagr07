@@ -3,8 +3,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 const username = process.env.GH_USERNAME || "Aniketagr07";
 const token = process.env.GH_TOKEN;
 
-if (!token) throw new Error("GH_TOKEN is required.");
-
 const query = `
 query($login: String!) {
   user(login: $login) {
@@ -16,40 +14,121 @@ query($login: String!) {
         }
       }
     }
-    repositories(ownerAffiliations: OWNER, first: 100, orderBy: {field: UPDATED_AT, direction: DESC}) {
+    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) {
       totalCount
     }
   }
 }`;
 
-const response = await fetch("https://api.github.com/graphql", {
-  method: "POST",
-  headers: {
-    "Authorization": `Bearer ${token}`,
-    "Content-Type": "application/json",
-    "User-Agent": "github-profile-dashboard"
-  },
-  body: JSON.stringify({ query, variables: { login: username } })
-});
+async function fetchFromGraphQL() {
+  if (!token) throw new Error("GH_TOKEN is not set.");
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": "github-profile-dashboard"
+    },
+    body: JSON.stringify({ query, variables: { login: username } })
+  });
 
-if (!response.ok) {
-  const errText = await response.text();
-  throw new Error(`GitHub API returned ${response.status}: ${errText.slice(0, 500)}`);
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`GitHub GraphQL API returned ${response.status}: ${errText.slice(0, 500)}`);
+  }
+
+  const payload = await response.json();
+  if (payload.errors?.length) {
+    throw new Error(payload.errors.map(e => e.message).join("; "));
+  }
+
+  const user = payload.data?.user;
+  if (!user) throw new Error(`GitHub user ${username} was not found.`);
+
+  const calendar = user?.contributionsCollection?.contributionCalendar;
+  const weeks = Array.isArray(calendar?.weeks) ? calendar.weeks : [];
+  const days = weeks.flatMap(w => (Array.isArray(w?.contributionDays) ? w.contributionDays : []));
+  const total = Number(calendar?.totalContributions ?? 0);
+  const repoCount = Number(user?.repositories?.totalCount ?? 0);
+
+  return { days, weeks, total, repoCount, source: "graphql" };
 }
 
-const payload = await response.json();
-if (payload.errors?.length) {
-  throw new Error(payload.errors.map(e => e.message).join("; "));
+async function fetchFromPublicContributions() {
+  const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions`, {
+    headers: { "User-Agent": "github-profile-dashboard" }
+  });
+  if (!res.ok) {
+    throw new Error(`Public contributions endpoint returned ${res.status}`);
+  }
+  const html = await res.text();
+
+  const tooltipCounts = new Map();
+  for (const m of html.matchAll(/<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g)) {
+    const id = m[1];
+    const text = m[2].trim();
+    const numMatch = text.match(/^(\d[\d,]*)\s+contributions?\b/i);
+    tooltipCounts.set(id, numMatch ? Number(numMatch[1].replace(/,/g, "")) : 0);
+  }
+
+  const days = [];
+  for (const m of html.matchAll(/<td\b([^>]*)>/g)) {
+    const attrs = m[1];
+    const dateMatch = attrs.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/);
+    const idMatch = attrs.match(/\bid="([^"]+)"/);
+    if (!dateMatch || !idMatch) continue;
+    days.push({
+      date: dateMatch[1],
+      contributionCount: tooltipCounts.get(idMatch[1]) ?? 0
+    });
+  }
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+  if (days.length === 0) {
+    throw new Error("Could not parse contribution days from public GitHub page.");
+  }
+
+  const totalMatch = html.match(/(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year/i);
+  const total = totalMatch
+    ? Number(totalMatch[1].replace(/,/g, ""))
+    : days.reduce((sum, d) => sum + d.contributionCount, 0);
+
+  const weeksMap = new Map();
+  for (const d of days) {
+    const dt = new Date(`${d.date}T00:00:00Z`);
+    const sunday = new Date(dt);
+    sunday.setUTCDate(dt.getUTCDate() - dt.getUTCDay());
+    const key = sunday.toISOString().slice(0, 10);
+    if (!weeksMap.has(key)) weeksMap.set(key, []);
+    weeksMap.get(key).push(d);
+  }
+  const weeks = Array.from(weeksMap.values()).map(contributionDays => ({ contributionDays }));
+
+  let repoCount = 0;
+  try {
+    const headers = { "User-Agent": "github-profile-dashboard" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const uRes = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers });
+    if (uRes.ok) {
+      const uJson = await uRes.json();
+      repoCount = Number(uJson?.public_repos ?? 0);
+    }
+  } catch {
+    repoCount = 0;
+  }
+
+  return { days, weeks, total, repoCount, source: "public-html" };
 }
 
-const user = payload.data?.user;
-if (!user) throw new Error(`GitHub user ${username} was not found.`);
+let stats;
+try {
+  stats = await fetchFromGraphQL();
+} catch (err) {
+  console.warn(`GraphQL fetch failed (${err.message}); falling back to public GitHub contributions page.`);
+  stats = await fetchFromPublicContributions();
+}
 
-const calendar = user?.contributionsCollection?.contributionCalendar;
-const weeks = Array.isArray(calendar?.weeks) ? calendar.weeks : [];
-const days = weeks.flatMap(w => (Array.isArray(w?.contributionDays) ? w.contributionDays : []));
-const total = Number(calendar?.totalContributions ?? 0);
-const repoCount = Number(user?.repositories?.totalCount ?? 0);
+const { days, weeks, total, repoCount, source } = stats;
 
 // Calculate current consecutive streak from the most recent contribution day.
 let streak = 0;
@@ -163,7 +242,7 @@ ${grid}
 <g transform="translate(650 350)">
   <text x="0" y="0" fill="#94A3B8" font-family="monospace" font-size="13">ANNUAL CONTRIBUTIONS</text>
   <text x="0" y="48" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="42" font-weight="bold">${total.toLocaleString("en-US")}</text>
-  <text x="0" y="78" fill="#94A3B8" font-family="Arial,sans-serif" font-size="15">${activeWeeks} active weeks · ${repoCount} public &amp; owned repositories</text>
+  <text x="0" y="78" fill="#94A3B8" font-family="Arial,sans-serif" font-size="15">${activeWeeks} active weeks · ${repoCount} public repositories</text>
   <text x="0" y="122" fill="#94A3B8" font-family="monospace" font-size="13">LEVEL ${level} · ${xp}/50 XP</text>
   <rect x="0" y="139" width="270" height="13" rx="7" fill="#1E293B"/>
   <rect x="0" y="139" width="${xpBarWidth}" height="13" rx="7" fill="#38BDF8">
@@ -175,4 +254,4 @@ ${grid}
 
 await mkdir("dist", { recursive: true });
 await writeFile("dist/dashboard.svg", svg, "utf8");
-console.log(`Generated dashboard: ${total} contributions, ${streak} day streak, level ${level}`);
+console.log(`Generated dashboard (${source}): ${total} contributions, ${streak} day streak, level ${level}`);

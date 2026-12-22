@@ -966,6 +966,235 @@ const activityTrophiesSvg = `<?xml version="1.0" encoding="UTF-8"?>
 ${trophyCards}
 </svg>`;
 
+/* ============================================================
+   7. Clickable Animated Featured Project Cards (2 x 3 Grid)
+   ============================================================ */
+const renderProjectIcon = (type, accent, accent2) => {
+  switch (type) {
+    case "cortex":
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#0B1628" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <path d="M16 15 L9 22 L16 29" fill="none" stroke="${accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 15 L35 22 L28 29" fill="none" stroke="${accent2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="24" y1="13" x2="20" y2="31" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round">
+          <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+        </line>`;
+    case "omniai":
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#13102B" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <line x1="12" y1="14" x2="31" y2="22" stroke="${accent}" stroke-width="1.6" stroke-opacity="0.65"/>
+        <line x1="12" y1="30" x2="31" y2="22" stroke="${accent2}" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="12" cy="14" r="4.2" fill="${accent}"><animate attributeName="r" values="3.6;5;3.6" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="12" cy="30" r="4.2" fill="${accent2}"><animate attributeName="r" values="5;3.6;5" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="31" cy="22" r="5" fill="#F8FAFC" filter="url(#softGlow)"><animate attributeName="opacity" values="0.7;1;0.7" dur="1.8s" repeatCount="indefinite"/></circle>`;
+    case "docverify":
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#16140A" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <rect x="12" y="9" width="20" height="26" rx="3.5" fill="none" stroke="${accent}" stroke-width="1.8"/>
+        <line x1="16" y1="16" x2="28" y2="16" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="16" y1="22" x2="25" y2="22" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="16" y1="28" x2="22" y2="28" stroke="${accent2}" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="10" y1="12" x2="34" y2="12" stroke="${accent2}" stroke-width="2" stroke-linecap="round" opacity="0.9">
+          <animate attributeName="y1" values="12;32;12" dur="2.8s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="12;32;12" dur="2.8s" repeatCount="indefinite"/>
+        </line>`;
+    case "portfolio":
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#0B1628" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <rect x="8" y="11" width="28" height="22" rx="4" fill="none" stroke="${accent}" stroke-width="1.7"/>
+        <line x1="8" y1="18" x2="36" y2="18" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.6"/>
+        <circle cx="13" cy="14.5" r="1.4" fill="#FB7185"/>
+        <circle cx="17.5" cy="14.5" r="1.4" fill="#FBBF24"/>
+        <circle cx="22" cy="14.5" r="1.4" fill="#34D399"/>
+        <rect x="13" y="22" width="12" height="3" rx="1.5" fill="${accent2}">
+          <animate attributeName="width" values="8;16;8" dur="2.8s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="13" y="27.5" width="18" height="2.4" rx="1.2" fill="#475569"/>`;
+    case "javadsa":
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#18100C" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <line x1="22" y1="12" x2="13" y2="29" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="22" y1="12" x2="31" y2="29" stroke="#64748B" stroke-width="1.6"/>
+        <circle cx="22" cy="12" r="4.5" fill="${accent}"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.1s" repeatCount="indefinite"/></circle>
+        <circle cx="13" cy="29" r="4" fill="${accent2}"><animate attributeName="opacity" values="1;0.55;1" dur="2.1s" repeatCount="indefinite"/></circle>
+        <circle cx="31" cy="29" r="4" fill="#FBBF24"><animate attributeName="opacity" values="0.55;1;0.55" dur="2.1s" repeatCount="indefinite"/></circle>`;
+    default:
+      return `<rect x="0" y="0" width="44" height="44" rx="12" fill="#091916" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <polygon points="22,10 34,16 22,22 10,16" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round">
+          <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/>
+        </polygon>
+        <polyline points="10,22 22,28 34,22" fill="none" stroke="${accent2}" stroke-width="1.8" stroke-linejoin="round">
+          <animate attributeName="stroke-opacity" values="0.8;0.35;0.8" dur="2.4s" repeatCount="indefinite"/>
+        </polyline>
+        <polyline points="10,28 22,34 34,28" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/>`;
+  }
+};
+
+const renderProjectCard = (cfg, index) => {
+  const id = `p${index}`;
+  const pillsSvg = cfg.tags.reduce((acc, tag) => {
+    const w = Math.max(58, tag.length * 7.2 + 22);
+    const el = `<rect x="${acc.x}" y="0" width="${w.toFixed(1)}" height="24" rx="12" fill="#111A2E" stroke="${cfg.accent}" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="${(acc.x + w / 2).toFixed(1)}" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="${FONT_MONO}" font-size="10.2" font-weight="600">${safe(tag)}</text>`;
+    return { x: acc.x + w + 8, html: acc.html + el };
+  }, { x: 0, html: "" }).html;
+
+  const descLines = cfg.lines.map((line, li) =>
+    `<text x="26" y="${120 + li * 20}" fill="#CBD5E1" font-family="${FONT_SANS}" font-size="13.2">${safe(line)}</text>`
+  ).join("");
+
+  const dur = (4.6 + index * 0.5).toFixed(1);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="224" viewBox="0 0 490 224" role="img" aria-labelledby="${id}t ${id}d">
+<title id="${id}t">${safe(cfg.title)}</title>
+<desc id="${id}d">${safe(cfg.lines.join(" "))}</desc>
+<defs>
+  <linearGradient id="${id}bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070C18"/>
+    <stop offset="100%" stop-color="#0D1426"/>
+  </linearGradient>
+  <radialGradient id="${id}glow" cx="12%" cy="14%" r="65%">
+    <stop offset="0%" stop-color="${cfg.accent}" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="${cfg.accent}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="${id}bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="${cfg.accent}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="${cfg.accent}" stop-opacity="1"/>
+    <stop offset="100%" stop-color="${cfg.accent2}" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="${id}clip"><rect width="490" height="224" rx="18"/></clipPath>
+</defs>
+
+<g clip-path="url(#${id}clip)">
+  <rect width="490" height="224" rx="18" fill="url(#${id}bg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect width="490" height="224" rx="18" fill="url(#${id}glow)"/>
+
+  <!-- Animated accent energy bar along top edge -->
+  <rect x="-180" y="0" width="180" height="2.6" fill="url(#${id}bar)">
+    <animate attributeName="x" values="-180;490" dur="${dur}s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Corner header: Icon + Title + Category -->
+  <g transform="translate(24 26)">
+    ${renderProjectIcon(cfg.icon, cfg.accent, cfg.accent2)}
+  </g>
+  <text x="82" y="45" fill="#F8FAFC" font-family="${FONT_SANS}" font-size="17" font-weight="700" letter-spacing="-0.2">${safe(cfg.title)}</text>
+  <circle cx="87" cy="61" r="3.2" fill="${cfg.accent}">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="96" y="65" fill="${cfg.accent}" font-family="${FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2">${safe(cfg.badge)}</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="88" x2="466" y2="88" stroke="#18233A" stroke-width="1"/>
+
+  <!-- Description lines -->
+  ${descLines}
+
+  <!-- Tech pills -->
+  <g transform="translate(24 166)">
+    ${pillsSvg}
+  </g>
+
+  <!-- Footer CTA pill -->
+  <text x="26" y="206" fill="#64748B" font-family="${FONT_MONO}" font-size="10">${safe(cfg.repoLabel)}</text>
+  <g transform="translate(338 190)">
+    <rect width="128" height="24" rx="12" fill="#0F1B33" stroke="${cfg.accent}" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="64" y="15.5" text-anchor="middle" fill="${cfg.accent}" font-family="${FONT_MONO}" font-size="10" font-weight="700">OPEN REPO ↗</text>
+  </g>
+
+  <!-- Subtle outer frame highlight -->
+  <rect x="0.6" y="0.6" width="488.8" height="222.8" rx="17.5" fill="none" stroke="${cfg.accent}" stroke-opacity="0.22" stroke-width="1"/>
+</g>
+</svg>`;
+};
+
+const projectCards = [
+  {
+    file: "project-cortex.svg",
+    icon: "cortex",
+    title: "Cortex Code Platform",
+    badge: "COLLABORATIVE · CLOUD SANDBOX",
+    accent: "#22D3EE",
+    accent2: "#F59E0B",
+    lines: [
+      "Universal cloud dev ecosystem with a 16-language sandbox,",
+      "Gemini AI Auto-Fix, step-debugging & coding arena."
+    ],
+    tags: ["Cloud Sandbox", "Gemini AI", "16 Langs"],
+    repoLabel: "shivampatilck-1010/cortex-code-platform"
+  },
+  {
+    file: "project-omniai.svg",
+    icon: "omniai",
+    title: "OmniAI",
+    badge: "MULTI-MODEL AI AGENT",
+    accent: "#A78BFA",
+    accent2: "#22D3EE",
+    lines: [
+      "Unified multi-LLM chatbot with side-by-side model",
+      "comparison and intelligent prompt routing."
+    ],
+    tags: ["React", "FastAPI", "Multi-LLM"],
+    repoLabel: "Aniketagr07/Multi_Model_AI_Agent"
+  },
+  {
+    file: "project-docverify.svg",
+    icon: "docverify",
+    title: "AI Document Verification",
+    badge: "AI AUTOMATION · PYTHON",
+    accent: "#FBBF24",
+    accent2: "#10B981",
+    lines: [
+      "Python-based automated verification pipeline applying",
+      "AI workflows to streamline document checks."
+    ],
+    tags: ["Python", "AI Automation", "Pipeline"],
+    repoLabel: "Aniketagr07/AI_Automated_Document-Verification"
+  },
+  {
+    file: "project-portfolio.svg",
+    icon: "portfolio",
+    title: "Personal Portfolio",
+    badge: "WEB ENGINEERING",
+    accent: "#38BDF8",
+    accent2: "#A78BFA",
+    lines: [
+      "Personal developer portfolio showcasing featured",
+      "projects, core skills, and engineering background."
+    ],
+    tags: ["HTML", "CSS", "JavaScript"],
+    repoLabel: "Aniketagr07/Portfolio"
+  },
+  {
+    file: "project-javadsa.svg",
+    icon: "javadsa",
+    title: "Java & DSA Journey",
+    badge: "CORE CS · PROBLEM SOLVING",
+    accent: "#F97316",
+    accent2: "#22D3EE",
+    lines: [
+      "Structured Java, OOP, collections, multithreading,",
+      "file handling, DSA & coding challenge log."
+    ],
+    tags: ["Java", "OOP", "DSA"],
+    repoLabel: "Aniketagr07/Java-and-DSA-Journey"
+  },
+  {
+    file: "project-fullstack.svg",
+    icon: "fullstack",
+    title: "Full-Stack Journey",
+    badge: "ENGINEERING LOG · WEB & APIS",
+    accent: "#10B981",
+    accent2: "#22D3EE",
+    lines: [
+      "End-to-end web path across React, Node.js, Express,",
+      "databases, APIs, auth & cloud deployment."
+    ],
+    tags: ["React", "Node.js", "Express"],
+    repoLabel: "Aniketagr07/Full-Stack-Journey"
+  }
+];
+
 await mkdir("dist", { recursive: true });
 await Promise.all([
   writeFile("dist/01-hero.svg", heroSvg, "utf8"),
@@ -975,7 +1204,8 @@ await Promise.all([
   writeFile("dist/05-contributions.svg", contribSvg, "utf8"),
   writeFile("dist/06-activity-trophies.svg", activityTrophiesSvg, "utf8"),
   writeFile("dist/dashboard.svg", dashboardSvg, "utf8"),
-  writeFile("dist/hero.svg", heroSvg, "utf8")
+  writeFile("dist/hero.svg", heroSvg, "utf8"),
+  ...projectCards.map((cfg, i) => writeFile(`dist/${cfg.file}`, renderProjectCard(cfg, i), "utf8"))
 ]);
 
-console.log(`Generated full 6-card animated SVG suite (${source}): ${total} contributions, ${streak}d streak (best ${longestStreak}d), ${followers} followers, ${repoCount} repos, avatar=${avatarUri ? "embedded" : "monogram"}, pet=${pet.stage}`);
+console.log(`Generated full 6-card suite + 6 interactive project cards (${source}): ${total} contributions, ${streak}d streak (best ${longestStreak}d), ${followers} followers, ${repoCount} repos, avatar=${avatarUri ? "embedded" : "monogram"}, pet=${pet.stage}`);

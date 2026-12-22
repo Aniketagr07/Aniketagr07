@@ -34,68 +34,49 @@
 
 ### Featured Projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/shivampatilck-1010/cortex-code-platform">Cortex Universal Code Platform</a></strong>
-      <br/>
-      <sub>Cloud Development Ecosystem · Collaborative</sub>
-      <br/><br/>
-      Universal cloud development platform with a 16-language execution sandbox, Google Gemini AI Auto-Fix, step-debugging, and a competitive programming arena.
-      <br/><br/>
-      <code>Cloud Sandbox</code> &nbsp;<code>Gemini AI</code> &nbsp;<code>16 Languages</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/Aniketagr07/Multi_Model_AI_Agent">OmniAI</a></strong>
-      <br/>
-      <sub>Multi-Model AI Agent · React / FastAPI</sub>
-      <br/><br/>
-      Intelligent multi-model AI chatbot enabling unified conversations across multiple LLMs, side-by-side model comparison, and intelligent model routing.
-      <br/><br/>
-      <code>React</code> &nbsp;<code>FastAPI</code> &nbsp;<code>Multi-LLM</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/Aniketagr07/AI_Automated_Document-Verification">AI Automated Document Verification</a></strong>
-      <br/>
-      <sub>AI Automation · Python</sub>
-      <br/><br/>
-      Python-based automated document verification project focused on applying AI workflows to streamline document checks.
-      <br/><br/>
-      <code>Python</code> &nbsp;<code>AI Automation</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/Aniketagr07/Portfolio">Personal Portfolio</a></strong>
-      <br/>
-      <sub>Web Engineering · HTML / CSS / JS</sub>
-      <br/><br/>
-      Personal developer portfolio showcasing projects, skills, and engineering background.
-      <br/><br/>
-      <code>HTML</code> &nbsp;<code>CSS</code> &nbsp;<code>JavaScript</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/Aniketagr07/Java-and-DSA-Journey">Java &amp; DSA Journey</a></strong>
-      <br/>
-      <sub>Core Computer Science · Java</sub>
-      <br/><br/>
-      Structured repository covering Java fundamentals, OOP, collections, exception handling, multithreading, file handling, DSA, and coding challenges.
-      <br/><br/>
-      <code>Java</code> &nbsp;<code>OOP</code> &nbsp;<code>DSA</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/Aniketagr07/Full-Stack-Journey">Full-Stack Journey</a></strong>
-      <br/>
-      <sub>Engineering Log · Web &amp; APIs</sub>
-      <br/><br/>
-      Documented full-stack path spanning HTML, CSS, JavaScript, React, Node.js, Express, databases, APIs, authentication, and deployment.
-      <br/><br/>
-      <code>React</code> &nbsp;<code>Node.js</code> &nbsp;<code>Express</code>
-    </td>
-  </tr>
-</table>
+<div align="center">
+
+<a href="https://github.com/shivampatilck-1010/cortex-code-platform">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-cortex.svg?v=1" width="49%" alt="Cortex Code Platform — Universal cloud dev ecosystem" />
+</a>
+<a href="https://github.com/Aniketagr07/Multi_Model_AI_Agent">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-omniai.svg?v=1" width="49%" alt="OmniAI — Multi-Model AI Agent" />
+</a>
+
+<br/>
+
+<a href="https://github.com/Aniketagr07/AI_Automated_Document-Verification">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-docverify.svg?v=1" width="49%" alt="AI Automated Document Verification" />
+</a>
+<a href="https://github.com/Aniketagr07/Portfolio">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-portfolio.svg?v=1" width="49%" alt="Personal Developer Portfolio" />
+</a>
+
+<br/>
+
+<a href="https://github.com/Aniketagr07/Java-and-DSA-Journey">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-javadsa.svg?v=1" width="49%" alt="Java and DSA Journey" />
+</a>
+<a href="https://github.com/Aniketagr07/Full-Stack-Journey">
+  <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-fullstack.svg?v=1" width="49%" alt="Full-Stack Journey" />
+</a>
+
+</div>
+
+<details>
+<summary><strong>Quick Project Directory (Expand)</strong></summary>
+<br/>
+
+| Project | Focus | Repository |
+|---|---|---|
+| **Cortex Code Platform** | 16-language cloud sandbox &amp; Gemini AI Auto-Fix | [Open Repo ↗](https://github.com/shivampatilck-1010/cortex-code-platform) |
+| **OmniAI** | React + FastAPI multi-LLM routing &amp; comparison | [Open Repo ↗](https://github.com/Aniketagr07/Multi_Model_AI_Agent) |
+| **AI Document Verification** | Python automated AI verification workflow | [Open Repo ↗](https://github.com/Aniketagr07/AI_Automated_Document-Verification) |
+| **Personal Portfolio** | Developer portfolio &amp; web showcase | [Open Repo ↗](https://github.com/Aniketagr07/Portfolio) |
+| **Java &amp; DSA Journey** | Core Java, OOP, multithreading &amp; DSA | [Open Repo ↗](https://github.com/Aniketagr07/Java-and-DSA-Journey) |
+| **Full-Stack Journey** | React, Node.js, Express, APIs &amp; deployment | [Open Repo ↗](https://github.com/Aniketagr07/Full-Stack-Journey) |
+
+</details>
 
 <br/>
 

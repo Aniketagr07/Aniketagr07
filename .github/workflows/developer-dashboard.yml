@@ -50,6 +50,12 @@ jobs:
             dist/04-stack.svg \
             dist/05-contributions.svg \
             dist/06-activity-trophies.svg \
+            dist/project-cortex.svg \
+            dist/project-omniai.svg \
+            dist/project-docverify.svg \
+            dist/project-portfolio.svg \
+            dist/project-javadsa.svg \
+            dist/project-fullstack.svg \
             dist/hero.svg \
             dist/dashboard.svg \
             dist/github-contribution-grid-snake.svg \

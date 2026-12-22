@@ -2,7 +2,7 @@ name: Update developer dashboard
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,6 +17,7 @@ concurrency:
 jobs:
   build-dashboard:
     runs-on: ubuntu-latest
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     timeout-minutes: 10
     steps:
       - name: Check out profile repository
@@ -68,3 +69,31 @@ jobs:
           publish_branch: output
           publish_dir: ./dist
           force_orphan: true
+
+      - name: Bust GitHub Camo cache in README
+        env:
+          CACHE_VER: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          sleep 3
+          python3 - <<'PY'
+          import os, re
+          ver = os.environ["CACHE_VER"]
+          with open("README.md", "r", encoding="utf-8") as f:
+              text = f.read()
+          pattern = re.compile(
+              r'(https://raw\.githubusercontent\.com/Aniketagr07/Aniketagr07/output/[^"?\s]+\.svg)(?:\?v=[A-Za-z0-9_-]+)?'
+          )
+          updated = pattern.sub(lambda m: f"{m.group(1)}?v={ver}", text)
+          if updated != text:
+              with open("README.md", "w", encoding="utf-8") as f:
+                  f.write(updated)
+              print(f"Updated README SVG cache-busters to v={ver}")
+          PY
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Refresh dashboard image cache [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

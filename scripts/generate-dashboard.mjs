@@ -4,13 +4,22 @@ const username = process.env.GH_USERNAME || "Aniketagr07";
 const displayName = process.env.GH_DISPLAY_NAME || "Aniket Agarwal";
 const token = process.env.GH_TOKEN;
 
+// Use a +1 day buffer (to cover IST / UTC+14 users) when querying GitHub contributions.
+const nowUtc = new Date();
+const toDateObj = new Date(nowUtc.getTime() + 24 * 60 * 60 * 1000);
+const fromDateObj = new Date(toDateObj.getTime() - 365 * 24 * 60 * 60 * 1000);
+const toIsoDateTime = toDateObj.toISOString();
+const fromIsoDateTime = fromDateObj.toISOString();
+const toDateStr = toIsoDateTime.slice(0, 10);
+const fromDateStr = fromIsoDateTime.slice(0, 10);
+
 const query = `
-query($login: String!) {
+query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     name
     avatarUrl(size: 240)
     followers { totalCount }
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks {
@@ -59,7 +68,7 @@ async function fetchFromGraphQL() {
       "Content-Type": "application/json",
       "User-Agent": "github-profile-dashboard"
     },
-    body: JSON.stringify({ query, variables: { login: username } })
+    body: JSON.stringify({ query, variables: { login: username, from: fromIsoDateTime, to: toIsoDateTime } })
   });
 
   if (!response.ok) {
@@ -99,7 +108,7 @@ async function fetchFromGraphQL() {
 }
 
 async function fetchFromPublicContributions() {
-  const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions`, {
+  const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions?from=${fromDateStr}&to=${toDateStr}`, {
     headers: { "User-Agent": "github-profile-dashboard" }
   });
   if (!res.ok) {
@@ -241,6 +250,11 @@ try {
 
 const avatarUri = await fetchAvatarDataUri(stats.avatarUrl);
 const { name, days, weeks, total, repoCount, followers, stars, source } = stats;
+
+// Trim trailing empty future days (from the +1 day timezone buffer) so streaks stay accurate.
+while (days.length > 0 && Number(days[days.length - 1]?.contributionCount ?? 0) === 0 && days[days.length - 1]?.date > nowUtc.toISOString().slice(0, 10)) {
+  days.pop();
+}
 
 // Current consecutive streak (allow today to have 0 so active streaks aren't prematurely broken).
 let streak = 0;

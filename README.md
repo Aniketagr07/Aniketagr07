@@ -38,7 +38,7 @@
 
 <div align="center">
 
-<a href="https://cortex-code-platform-staging.cortexbuild1.workers.dev">
+<a href="https://cortex-code-platform.cortexbuild1.workers.dev/">
   <img src="https://raw.githubusercontent.com/Aniketagr07/Aniketagr07/output/project-cortex.svg?v=51197313389-1" width="49%" alt="Cortex Code Platform — Universal cloud dev ecosystem" />
 </a>
 <a href="https://omniai.aniket-agr2007.workers.dev/">
@@ -71,7 +71,7 @@
 
 | Project | Focus | Repository |
 |---|---|---|
-| **Cortex Code Platform** | 16-language cloud sandbox &amp; Gemini AI Auto-Fix | [Open Website ↗](https://cortex-code-platform-staging.cortexbuild1.workers.dev) · [Repo](https://github.com/shivampatilck-1010/cortex-code-platform) |
+| **Cortex Code Platform** | 16-language cloud sandbox &amp; Gemini AI Auto-Fix | [Open Website ↗](https://cortex-code-platform.cortexbuild1.workers.dev/) · [Repo](https://github.com/shivampatilck-1010/cortex-code-platform) |
 | **OmniAI** | React + FastAPI multi-LLM routing &amp; comparison | [Open Website ↗](https://omniai.aniket-agr2007.workers.dev/) · [Repo](https://github.com/Aniketagr07/Multi_Model_AI_Agent) |
 | **AI Document Verification** | Python automated AI verification workflow | [Open Repo ↗](https://github.com/Aniketagr07/AI_Automated_Document-Verification) |
 | **Personal Portfolio** | Developer portfolio &amp; web showcase | [Open Website ↗](https://aniketagr07.github.io/Portfolio/) · [Repo](https://github.com/Aniketagr07/Portfolio) |

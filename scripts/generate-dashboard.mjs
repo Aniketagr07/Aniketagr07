@@ -1207,7 +1207,7 @@ const projectCards = [
       "Gemini AI Auto-Fix, step-debugging & coding arena."
     ],
     tags: ["Cloud Sandbox", "Gemini AI", "16 Langs"],
-    repoLabel: "cortex-code-platform-staging.cortexbuild1.workers.dev",
+    repoLabel: "cortex-code-platform.cortexbuild1.workers.dev",
     cta: "OPEN WEBSITE ↗"
   },
   {

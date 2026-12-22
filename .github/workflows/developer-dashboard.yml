@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Generate developer dashboard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: Aniketagr07
+        run: node scripts/generate-dashboard.mjs
+
       - name: Generate contribution snake
         uses: Platane/snk@v3
         with:
@@ -34,12 +40,6 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-
-      - name: Generate developer dashboard
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: Aniketagr07
-        run: node scripts/generate-dashboard.mjs
 
       - name: Validate generated SVG XML
         run: |

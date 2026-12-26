@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="224" viewBox="0 0 490 224" role="img" aria-labelledby="p4t p4d">
+<title id="p4t">Java &amp; DSA Journey</title>
+<desc id="p4d">Structured Java, OOP, collections, multithreading, file handling, DSA &amp; coding challenge log.</desc>
+<defs>
+  <linearGradient id="p4bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070C18"/>
+    <stop offset="100%" stop-color="#0D1426"/>
+  </linearGradient>
+  <radialGradient id="p4glow" cx="12%" cy="14%" r="65%">
+    <stop offset="0%" stop-color="#F97316" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="p4bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F97316" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#F97316" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="p4clip"><rect width="490" height="224" rx="18"/></clipPath>
+</defs>
+
+<g clip-path="url(#p4clip)">
+  <rect width="490" height="224" rx="18" fill="url(#p4bg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect width="490" height="224" rx="18" fill="url(#p4glow)"/>
+
+  <!-- Animated accent energy bar along top edge -->
+  <rect x="-180" y="0" width="180" height="2.6" fill="url(#p4bar)">
+    <animate attributeName="x" values="-180;490" dur="6.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Corner header: Icon + Title + Category -->
+  <g transform="translate(24 26)">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#18100C" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.2"/>
+        <line x1="22" y1="12" x2="13" y2="29" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="22" y1="12" x2="31" y2="29" stroke="#64748B" stroke-width="1.6"/>
+        <circle cx="22" cy="12" r="4.5" fill="#F97316"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.1s" repeatCount="indefinite"/></circle>
+        <circle cx="13" cy="29" r="4" fill="#22D3EE"><animate attributeName="opacity" values="1;0.55;1" dur="2.1s" repeatCount="indefinite"/></circle>
+        <circle cx="31" cy="29" r="4" fill="#FBBF24"><animate attributeName="opacity" values="0.55;1;0.55" dur="2.1s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="82" y="45" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2">Java &amp; DSA Journey</text>
+  <circle cx="87" cy="61" r="3.2" fill="#F97316">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="96" y="65" fill="#F97316" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="600" letter-spacing="1.2">CORE CS · PROBLEM SOLVING</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="88" x2="466" y2="88" stroke="#18233A" stroke-width="1"/>
+
+  <!-- Description lines -->
+  <text x="26" y="120" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">Structured Java, OOP, collections, multithreading,</text><text x="26" y="140" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">file handling, DSA &amp; coding challenge log.</text>
+
+  <!-- Tech pills -->
+  <g transform="translate(24 166)">
+    <rect x="0" y="0" width="58.0" height="24" rx="12" fill="#111A2E" stroke="#F97316" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="29.0" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">Java</text><rect x="66" y="0" width="58.0" height="24" rx="12" fill="#111A2E" stroke="#F97316" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="95.0" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">OOP</text><rect x="132" y="0" width="58.0" height="24" rx="12" fill="#111A2E" stroke="#F97316" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="161.0" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">DSA</text>
+  </g>
+
+  <!-- Footer CTA pill -->
+  <text x="26" y="206" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Aniketagr07/Java-and-DSA-Journey</text>
+  <g transform="translate(338 190)">
+    <rect width="128" height="24" rx="12" fill="#0F1B33" stroke="#F97316" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="64" y="15.5" text-anchor="middle" fill="#F97316" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="700">OPEN REPO ↗</text>
+  </g>
+
+  <!-- Subtle outer frame highlight -->
+  <rect x="0.6" y="0.6" width="488.8" height="222.8" rx="17.5" fill="none" stroke="#F97316" stroke-opacity="0.22" stroke-width="1"/>
+</g>
+</svg>

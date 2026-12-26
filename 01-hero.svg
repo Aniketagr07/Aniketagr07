@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" role="img" aria-labelledby="t d">
+<title id="t">Aniket Agarwal - AI and Full-Stack Developer</title>
+<desc id="d">Animated profile hero for Aniket Agarwal with 2 followers, 1 stars, 10 repositories, and 293 contributions.</desc>
+<defs>
+  
+  <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070B16"/>
+    <stop offset="55%" stop-color="#0B1120"/>
+    <stop offset="100%" stop-color="#0E1328"/>
+  </linearGradient>
+  <radialGradient id="glowCyan" cx="16%" cy="20%" r="55%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAmber" cx="84%" cy="76%" r="48%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowViolet" cx="82%" cy="18%" r="45%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#FBBF24"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="auraGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <clipPath id="heroAvatarClip"><circle cx="215" cy="162" r="82"/></clipPath>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#1E293B" opacity="0.55"/>
+  </pattern>
+</defs>
+
+<rect width="1000" height="324" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="324" rx="22" fill="url(#dots)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowCyan)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="324" rx="22" fill="url(#glowViolet)"/>
+
+<!-- Left: Animated Radial Ring + Avatar -->
+<g>
+  <circle cx="215" cy="162" r="118" fill="#22D3EE" opacity="0.06" filter="url(#auraGlow)"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 215 162" to="360 215 162" dur="48s" repeatCount="indefinite"/>
+    <line x1="319.0" y1="162.0" x2="334.0" y2="162.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="334.0;344.0;334.0" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="162.0;162.0;162.0" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="318.1" y1="175.6" x2="349.8" y2="179.8" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="349.8;345.9;349.8" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="179.8;179.2;179.8" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="315.5" y1="188.9" x2="329.9" y2="192.8" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="329.9;326.1;329.9" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="192.8;191.8;192.8" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="311.1" y1="201.8" x2="333.3" y2="211.0" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="333.3;342.5;333.3" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="211.0;214.8;211.0" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="305.1" y1="214.0" x2="317.2" y2="221.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="317.2;313.7;317.2" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="221.0;219.0;221.0" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="297.5" y1="225.3" x2="313.4" y2="237.5" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="313.4;310.2;313.4" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="237.5;235.1;237.5" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="288.5" y1="235.5" x2="302.0" y2="249.0" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="302.0;309.0;302.0" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="249.0;256.0;249.0" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="278.3" y1="244.5" x2="292.3" y2="262.8" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="292.3;289.9;292.3" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="262.8;259.6;262.8" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="267.0" y1="252.1" x2="281.5" y2="277.2" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="281.5;279.5;281.5" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="277.2;273.7;277.2" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="254.8" y1="258.1" x2="263.6" y2="279.3" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="263.6;267.4;263.6" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="279.3;288.6;279.3" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="241.9" y1="262.5" x2="249.9" y2="292.4" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="249.9;248.9;249.9" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="292.4;288.5;292.4" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="228.6" y1="265.1" x2="230.5" y2="280.0" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="230.5;230.0;230.5" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="280.0;276.0;280.0" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="215.0" y1="266.0" x2="215.0" y2="291.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="215.0;215.0;215.0" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="291.0;301.0;291.0" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="201.4" y1="265.1" x2="200.8" y2="270.1" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="200.8;200.4;200.8" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="270.1;273.0;270.1" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="188.1" y1="262.5" x2="182.1" y2="284.7" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="182.1;183.2;182.1" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="284.7;280.8;284.7" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="175.2" y1="258.1" x2="170.6" y2="269.2" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="170.6;166.8;170.6" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="269.2;278.4;269.2" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="163.0" y1="252.1" x2="149.0" y2="276.3" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="149.0;151.0;149.0" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="276.3;272.9;276.3" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="151.7" y1="244.5" x2="138.3" y2="262.0" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="138.3;140.7;138.3" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="262.0;258.8;262.0" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="141.5" y1="235.5" x2="120.2" y2="256.8" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="120.2;113.2;120.2" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="256.8;263.8;256.8" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="132.5" y1="225.3" x2="111.9" y2="241.1" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="111.9;115.0;111.9" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="241.1;238.7;241.1" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="124.9" y1="214.0" x2="105.0" y2="225.5" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="105.0;108.5;105.0" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="225.5;223.5;225.5" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="118.9" y1="201.8" x2="98.6" y2="210.2" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="98.6;89.4;98.6" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="210.2;214.0;210.2" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="114.5" y1="188.9" x2="101.0" y2="192.5" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="101.0;104.9;101.0" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="192.5;191.5;192.5" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="111.9" y1="175.6" x2="90.1" y2="178.4" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="90.1;94.0;90.1" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="178.4;177.9;178.4" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="111.0" y1="162.0" x2="99.0" y2="162.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="99.0;89.0;99.0" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="162.0;162.0;162.0" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="111.9" y1="148.4" x2="83.1" y2="144.6" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="83.1;87.1;83.1" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="144.6;145.2;144.6" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="114.5" y1="135.1" x2="101.0" y2="131.5" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="101.0;104.9;101.0" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="131.5;132.5;131.5" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="118.9" y1="122.2" x2="88.4" y2="109.6" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="88.4;79.2;88.4" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="109.6;105.7;109.6" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="124.9" y1="110.0" x2="109.3" y2="101.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="109.3;112.8;109.3" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="101.0;103.0;101.0" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="132.5" y1="98.7" x2="111.1" y2="82.3" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="111.1;114.2;111.1" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="82.3;84.7;82.3" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="141.5" y1="88.5" x2="130.1" y2="77.1" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="130.1;123.1;130.1" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="77.1;70.1;77.1" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="151.7" y1="79.5" x2="139.5" y2="63.6" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="139.5;141.9;139.5" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="63.6;66.8;63.6" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="163.0" y1="71.9" x2="154.5" y2="57.2" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="154.5;156.5;154.5" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="57.2;60.7;57.2" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="175.2" y1="65.9" x2="167.5" y2="47.4" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="167.5;163.7;167.5" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="47.4;38.2;47.4" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="188.1" y1="61.5" x2="181.4" y2="36.4" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="181.4;182.4;181.4" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="36.4;40.3;36.4" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="201.4" y1="58.9" x2="198.6" y2="37.1" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="198.6;199.1;198.6" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="37.1;41.0;37.1" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="215.0" y1="58.0" x2="215.0" y2="26.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="215.0;215.0;215.0" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="26.0;16.0;26.0" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="228.6" y1="58.9" x2="230.9" y2="41.0" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="230.9;230.4;230.9" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="41.0;45.0;41.0" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="241.9" y1="61.5" x2="249.2" y2="34.5" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="249.2;248.1;249.2" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="34.5;38.4;34.5" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="254.8" y1="65.9" x2="257.5" y2="59.4" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="257.5;261.3;257.5" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="59.4;50.2;59.4" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="267.0" y1="71.9" x2="278.5" y2="52.0" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="278.5;276.5;278.5" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="52.0;55.5;52.0" dur="3.95s" repeatCount="indefinite"/>
+  </line><line x1="278.3" y1="79.5" x2="284.4" y2="71.6" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="284.4;283.2;284.4" dur="4.30s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="71.6;73.1;71.6" dur="4.30s" repeatCount="indefinite"/>
+  </line><line x1="288.5" y1="88.5" x2="306.2" y2="70.8" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="306.2;313.3;306.2" dur="2.20s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="70.8;63.7;70.8" dur="2.20s" repeatCount="indefinite"/>
+  </line><line x1="297.5" y1="98.7" x2="313.4" y2="86.5" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="313.4;310.2;313.4" dur="2.55s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="86.5;88.9;86.5" dur="2.55s" repeatCount="indefinite"/>
+  </line><line x1="305.1" y1="110.0" x2="330.2" y2="95.5" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="330.2;326.7;330.2" dur="2.90s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="95.5;97.5;95.5" dur="2.90s" repeatCount="indefinite"/>
+  </line><line x1="311.1" y1="122.2" x2="336.0" y2="111.9" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="336.0;345.3;336.0" dur="3.25s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="111.9;108.0;111.9" dur="3.25s" repeatCount="indefinite"/>
+  </line><line x1="315.5" y1="135.1" x2="339.6" y2="128.6" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="339.6;335.7;339.6" dur="3.60s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="128.6;129.6;128.6" dur="3.60s" repeatCount="indefinite"/>
+  </line><line x1="318.1" y1="148.4" x2="342.9" y2="145.2" stroke="#A78BFA" stroke-width="3.6" stroke-linecap="round" opacity="0.88">
+    <animate attributeName="x2" values="342.9;338.9;342.9" dur="3.95s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="145.2;145.7;145.2" dur="3.95s" repeatCount="indefinite"/>
+  </line>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="360 215 162" to="0 215 162" dur="36s" repeatCount="indefinite"/>
+    <circle cx="215" cy="162" r="142" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 7"/>
+    <g>
+    <circle cx="345.8" cy="217.3" r="13" fill="#0B1324" stroke="#22D3EE" stroke-width="1.4" opacity="0.95"/>
+    <text x="345.8" y="220.8" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.5" font-weight="700">PY</text>
+  </g><g>
+    <circle cx="225.3" cy="307.6" r="13" fill="#0B1324" stroke="#F59E0B" stroke-width="1.4" opacity="0.95"/>
+    <text x="225.3" y="311.1" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.5" font-weight="700">JS</text>
+  </g><g>
+    <circle cx="86.6" cy="222.7" r="13" fill="#0B1324" stroke="#A78BFA" stroke-width="1.4" opacity="0.95"/>
+    <text x="86.6" y="226.2" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.5" font-weight="700">AI</text>
+  </g><g>
+    <circle cx="109.0" cy="61.6" r="13" fill="#0B1324" stroke="#38BDF8" stroke-width="1.4" opacity="0.95"/>
+    <text x="109.0" y="65.1" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.5" font-weight="700">C++</text>
+  </g><g>
+    <circle cx="267.9" cy="32.4" r="13" fill="#0B1324" stroke="#A3E635" stroke-width="1.4" opacity="0.95"/>
+    <text x="267.9" y="35.9" text-anchor="middle" fill="#A3E635" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.5" font-weight="700">JV</text>
+  </g>
+  </g>
+  <circle cx="215" cy="162" r="88" fill="none" stroke="url(#amberGrad)" stroke-width="2.4" filter="url(#softGlow)"/>
+  <image href="data:image/jpeg;base64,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" x="133" y="80" width="164" height="164" clip-path="url(#heroAvatarClip)" preserveAspectRatio="xMidYMid slice"/>
+</g>
+
+<!-- Right: Terminal Identity -->
+<g transform="translate(430 58)">
+  <text x="0" y="0" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="12.5" letter-spacing="1.2">~/github $ <tspan fill="#22D3EE">whoami</tspan></text>
+  <text x="0" y="54" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="-1">Aniket Agarwal</text>
+
+  <text x="0" y="92" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="17" font-weight="600">Building AI-powered systems</text>
+  <rect x="292" y="75" width="9" height="20" rx="1.5" fill="#F59E0B">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Subtle metadata lines -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" fill="#CBD5E1">
+    <circle cx="6" cy="127" r="3.5" fill="#22D3EE"/>
+    <text x="20" y="132">AI &amp; Full-Stack Developer  ·  <tspan fill="#94A3B8">@Aniketagr07</tspan></text>
+    <circle cx="6" cy="153" r="3.5" fill="#A78BFA"/>
+    <text x="20" y="158">Exploring: <tspan fill="#E2E8F0">LLMs · AI Agents · Multi-Model Routing</tspan></text>
+    <circle cx="6" cy="179" r="3.5" fill="#F59E0B"/>
+    <text x="20" y="184">Stack: <tspan fill="#E2E8F0">C++ · Java · Python · React · FastAPI</tspan></text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="0" y1="202" x2="510" y2="202" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- 4 Inline Stats -->
+  <g transform="translate(0 232)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+    <text x="0" y="0" fill="#F8FAFC" font-size="25" font-weight="700">2</text>
+    <text x="0" y="18" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">followers</text>
+
+    <text x="118" y="0" fill="#F8FAFC" font-size="25" font-weight="700">1</text>
+    <text x="118" y="18" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">stars</text>
+
+    <text x="220" y="0" fill="#F8FAFC" font-size="25" font-weight="700">10</text>
+    <text x="220" y="18" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">repositories</text>
+
+    <text x="358" y="0" fill="#22D3EE" font-size="25" font-weight="700">293</text>
+    <text x="358" y="18" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">contributions</text>
+  </g>
+</g>
+</svg>

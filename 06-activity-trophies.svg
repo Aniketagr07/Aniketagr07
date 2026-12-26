@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="t d">
+<title id="t">Contribution Activity and Trophy Cabinet</title>
+<desc id="d">Last 60 days contribution activity peaks (live scanner + hover tooltips) and real-data trophy cabinet.</desc>
+<style>
+  .day-pt .hl { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .day-pt:hover .hl { opacity: 1; }
+</style>
+<defs>
+  
+  <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070B16"/>
+    <stop offset="55%" stop-color="#0B1120"/>
+    <stop offset="100%" stop-color="#0E1328"/>
+  </linearGradient>
+  <radialGradient id="glowCyan" cx="16%" cy="20%" r="55%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAmber" cx="84%" cy="76%" r="48%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowViolet" cx="82%" cy="18%" r="45%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#FBBF24"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="auraGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <linearGradient id="peakArea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.88"/>
+    <stop offset="55%" stop-color="#F97316" stop-opacity="0.38"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.04"/>
+  </linearGradient>
+  <linearGradient id="peakStroke" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#FBBF24"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+</defs>
+
+<rect width="1000" height="436" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="436" rx="22" fill="url(#glowAmber)"/>
+<rect width="1000" height="436" rx="22" fill="url(#glowViolet)"/>
+
+<!-- Top Header (Cleanly spaced — ZERO overlap with Peak badge!) -->
+<text x="42" y="42" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Contribution Activity</text>
+<text x="220" y="41" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">LAST 60 DAYS · PEAK 19 (Dec 23)</text>
+
+<!-- Live Auto-Updating Readout Pill (works inside README <img>!) -->
+<rect x="628" y="24" width="192" height="28" rx="14" fill="#0B1628" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1"/>
+<text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Oct 28 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="1;1;0;0" keyTimes="0;0.0169;0.0170;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Oct 29 · 16 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.0168;0.0169;0.0338;0.0339;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Oct 30 · 13 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.0338;0.0339;0.0507;0.0508;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Oct 31 · 9 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.0507;0.0508;0.0677;0.0678;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 1 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.0677;0.0678;0.0846;0.0847;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 2 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.0846;0.0847;0.1016;0.1017;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 3 · 15 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1016;0.1017;0.1185;0.1186;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 4 · 15 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1185;0.1186;0.1355;0.1356;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 5 · 4 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1355;0.1356;0.1524;0.1525;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 6 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1524;0.1525;0.1694;0.1695;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 7 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1694;0.1695;0.1863;0.1864;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 8 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.1863;0.1864;0.2033;0.2034;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 9 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2033;0.2034;0.2202;0.2203;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 10 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2202;0.2203;0.2372;0.2373;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 11 · 3 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2372;0.2373;0.2541;0.2542;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 12 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2541;0.2542;0.2711;0.2712;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 13 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2711;0.2712;0.2880;0.2881;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 14 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.2880;0.2881;0.3050;0.3051;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 15 · 11 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3050;0.3051;0.3219;0.3220;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 16 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3219;0.3220;0.3389;0.3390;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 17 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3389;0.3390;0.3558;0.3559;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 18 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3558;0.3559;0.3728;0.3729;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 19 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3728;0.3729;0.3897;0.3898;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 20 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.3897;0.3898;0.4067;0.4068;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 21 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4067;0.4068;0.4236;0.4237;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 22 · 6 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4236;0.4237;0.4406;0.4407;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 23 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4406;0.4407;0.4575;0.4576;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 24 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4575;0.4576;0.4745;0.4746;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 25 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4745;0.4746;0.4914;0.4915;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 26 · 3 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.4914;0.4915;0.5084;0.5085;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 27 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5084;0.5085;0.5253;0.5254;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 28 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5253;0.5254;0.5423;0.5424;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 29 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5423;0.5424;0.5592;0.5593;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Nov 30 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5592;0.5593;0.5762;0.5763;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 1 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5762;0.5763;0.5931;0.5932;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 2 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.5931;0.5932;0.6101;0.6102;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 3 · 6 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6101;0.6102;0.6270;0.6271;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 4 · 5 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6270;0.6271;0.6440;0.6441;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 5 · 4 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6440;0.6441;0.6609;0.6610;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 6 · 4 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6609;0.6610;0.6779;0.6780;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 7 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6779;0.6780;0.6948;0.6949;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 8 · 2 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.6948;0.6949;0.7118;0.7119;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 9 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7118;0.7119;0.7287;0.7288;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 10 · 6 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7287;0.7288;0.7457;0.7458;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 11 · 7 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7457;0.7458;0.7626;0.7627;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 12 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7626;0.7627;0.7796;0.7797;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 13 · 3 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7796;0.7797;0.7965;0.7966;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 14 · 7 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.7965;0.7966;0.8135;0.8136;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 15 · 5 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8135;0.8136;0.8304;0.8305;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 16 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8304;0.8305;0.8474;0.8475;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 17 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8474;0.8475;0.8643;0.8644;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 18 · 4 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8643;0.8644;0.8813;0.8814;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 19 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8813;0.8814;0.8982;0.8983;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 20 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.8982;0.8983;0.9152;0.9153;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 21 · 0 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.9152;0.9153;0.9321;0.9322;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 22 · 1 contrib
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.9321;0.9322;0.9491;0.9492;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 23 · 19 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.9491;0.9492;0.9660;0.9661;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 24 · 4 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.9660;0.9661;0.9830;0.9831;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 25 · 14 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1;0;0" keyTimes="0;0.9830;0.9831;0.9998;0.9999;1" dur="18s" repeatCount="indefinite"/>
+  </text><text x="724" y="42" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11" font-weight="700" opacity="0">
+    Dec 26 · 8 contribs
+    <animate attributeName="opacity" calcMode="discrete" values="0;0;1;1" keyTimes="0;0.9999;1.0000;1" dur="18s" repeatCount="indefinite"/>
+  </text>
+
+<!-- Open Hover Mode Pill -->
+<rect x="832" y="24" width="126" height="28" rx="14" fill="#151E32" stroke="#1E293B" stroke-width="1"/>
+<text x="895" y="42" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">HOVER MODE ↗</text>
+
+<!-- Gridlines -->
+<line x1="64" y1="86" x2="936" y2="86" stroke="#1E293B" stroke-dasharray="3 5"/>
+<line x1="64" y1="143" x2="936" y2="143" stroke="#1E293B" stroke-dasharray="3 5"/>
+<line x1="64" y1="200" x2="936" y2="200" stroke="#334155" stroke-width="1.2"/>
+
+<!-- Area & Stroke -->
+<path d="M64.0,194.0 L78.8,104.0 L93.6,122.0 L108.3,146.0 L123.1,194.0 L137.9,194.0 L152.7,110.0 L167.5,110.0 L182.2,176.0 L197.0,200.0 L211.8,200.0 L226.6,200.0 L241.4,200.0 L256.1,200.0 L270.9,182.0 L285.7,194.0 L300.5,194.0 L315.3,188.0 L330.0,134.0 L344.8,200.0 L359.6,194.0 L374.4,188.0 L389.2,194.0 L403.9,188.0 L418.7,200.0 L433.5,164.0 L448.3,188.0 L463.1,194.0 L477.8,200.0 L492.6,182.0 L507.4,200.0 L522.2,200.0 L536.9,200.0 L551.7,200.0 L566.5,194.0 L581.3,188.0 L596.1,164.0 L610.8,170.0 L625.6,176.0 L640.4,176.0 L655.2,194.0 L670.0,188.0 L684.7,194.0 L699.5,164.0 L714.3,158.0 L729.1,200.0 L743.9,182.0 L758.6,158.0 L773.4,170.0 L788.2,200.0 L803.0,200.0 L817.8,176.0 L832.5,200.0 L847.3,200.0 L862.1,200.0 L876.9,194.0 L891.7,86.0 L906.4,176.0 L921.2,116.0 L936.0,152.0 L936,200 L64,200 Z" fill="url(#peakArea)"/>
+<path d="M64.0,194.0 L78.8,104.0 L93.6,122.0 L108.3,146.0 L123.1,194.0 L137.9,194.0 L152.7,110.0 L167.5,110.0 L182.2,176.0 L197.0,200.0 L211.8,200.0 L226.6,200.0 L241.4,200.0 L256.1,200.0 L270.9,182.0 L285.7,194.0 L300.5,194.0 L315.3,188.0 L330.0,134.0 L344.8,200.0 L359.6,194.0 L374.4,188.0 L389.2,194.0 L403.9,188.0 L418.7,200.0 L433.5,164.0 L448.3,188.0 L463.1,194.0 L477.8,200.0 L492.6,182.0 L507.4,200.0 L522.2,200.0 L536.9,200.0 L551.7,200.0 L566.5,194.0 L581.3,188.0 L596.1,164.0 L610.8,170.0 L625.6,176.0 L640.4,176.0 L655.2,194.0 L670.0,188.0 L684.7,194.0 L699.5,164.0 L714.3,158.0 L729.1,200.0 L743.9,182.0 L758.6,158.0 L773.4,170.0 L788.2,200.0 L803.0,200.0 L817.8,176.0 L832.5,200.0 L847.3,200.0 L862.1,200.0 L876.9,194.0 L891.7,86.0 L906.4,176.0 L921.2,116.0 L936.0,152.0" fill="none" stroke="url(#peakStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+<!-- Peak Dot -->
+<circle cx="891.7" cy="86.0" r="4.5" fill="#FBBF24" filter="url(#softGlow)">
+  <animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/>
+</circle>
+
+<!-- Animated Live Scanner Needle + Dot synced with top readout pill -->
+<line x1="64" y1="86" x2="64" y2="200" stroke="#22D3EE" stroke-width="1.3" stroke-opacity="0.7" stroke-dasharray="3 3">
+  <animate attributeName="x1" values="64.0;78.8;93.6;108.3;123.1;137.9;152.7;167.5;182.2;197.0;211.8;226.6;241.4;256.1;270.9;285.7;300.5;315.3;330.0;344.8;359.6;374.4;389.2;403.9;418.7;433.5;448.3;463.1;477.8;492.6;507.4;522.2;536.9;551.7;566.5;581.3;596.1;610.8;625.6;640.4;655.2;670.0;684.7;699.5;714.3;729.1;743.9;758.6;773.4;788.2;803.0;817.8;832.5;847.3;862.1;876.9;891.7;906.4;921.2;936.0" keyTimes="0.0000;0.0169;0.0339;0.0508;0.0678;0.0847;0.1017;0.1186;0.1356;0.1525;0.1695;0.1864;0.2034;0.2203;0.2373;0.2542;0.2712;0.2881;0.3051;0.3220;0.3390;0.3559;0.3729;0.3898;0.4068;0.4237;0.4407;0.4576;0.4746;0.4915;0.5085;0.5254;0.5424;0.5593;0.5763;0.5932;0.6102;0.6271;0.6441;0.6610;0.6780;0.6949;0.7119;0.7288;0.7458;0.7627;0.7797;0.7966;0.8136;0.8305;0.8475;0.8644;0.8814;0.8983;0.9153;0.9322;0.9492;0.9661;0.9831;1.0000" dur="18s" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="64.0;78.8;93.6;108.3;123.1;137.9;152.7;167.5;182.2;197.0;211.8;226.6;241.4;256.1;270.9;285.7;300.5;315.3;330.0;344.8;359.6;374.4;389.2;403.9;418.7;433.5;448.3;463.1;477.8;492.6;507.4;522.2;536.9;551.7;566.5;581.3;596.1;610.8;625.6;640.4;655.2;670.0;684.7;699.5;714.3;729.1;743.9;758.6;773.4;788.2;803.0;817.8;832.5;847.3;862.1;876.9;891.7;906.4;921.2;936.0" keyTimes="0.0000;0.0169;0.0339;0.0508;0.0678;0.0847;0.1017;0.1186;0.1356;0.1525;0.1695;0.1864;0.2034;0.2203;0.2373;0.2542;0.2712;0.2881;0.3051;0.3220;0.3390;0.3559;0.3729;0.3898;0.4068;0.4237;0.4407;0.4576;0.4746;0.4915;0.5085;0.5254;0.5424;0.5593;0.5763;0.5932;0.6102;0.6271;0.6441;0.6610;0.6780;0.6949;0.7119;0.7288;0.7458;0.7627;0.7797;0.7966;0.8136;0.8305;0.8475;0.8644;0.8814;0.8983;0.9153;0.9322;0.9492;0.9661;0.9831;1.0000" dur="18s" repeatCount="indefinite"/>
+</line>
+<circle cx="64" cy="200" r="5.5" fill="#22D3EE" stroke="#050811" stroke-width="1.8" filter="url(#softGlow)">
+  <animate attributeName="cx" values="64.0;78.8;93.6;108.3;123.1;137.9;152.7;167.5;182.2;197.0;211.8;226.6;241.4;256.1;270.9;285.7;300.5;315.3;330.0;344.8;359.6;374.4;389.2;403.9;418.7;433.5;448.3;463.1;477.8;492.6;507.4;522.2;536.9;551.7;566.5;581.3;596.1;610.8;625.6;640.4;655.2;670.0;684.7;699.5;714.3;729.1;743.9;758.6;773.4;788.2;803.0;817.8;832.5;847.3;862.1;876.9;891.7;906.4;921.2;936.0" keyTimes="0.0000;0.0169;0.0339;0.0508;0.0678;0.0847;0.1017;0.1186;0.1356;0.1525;0.1695;0.1864;0.2034;0.2203;0.2373;0.2542;0.2712;0.2881;0.3051;0.3220;0.3390;0.3559;0.3729;0.3898;0.4068;0.4237;0.4407;0.4576;0.4746;0.4915;0.5085;0.5254;0.5424;0.5593;0.5763;0.5932;0.6102;0.6271;0.6441;0.6610;0.6780;0.6949;0.7119;0.7288;0.7458;0.7627;0.7797;0.7966;0.8136;0.8305;0.8475;0.8644;0.8814;0.8983;0.9153;0.9322;0.9492;0.9661;0.9831;1.0000" dur="18s" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="194.0;104.0;122.0;146.0;194.0;194.0;110.0;110.0;176.0;200.0;200.0;200.0;200.0;200.0;182.0;194.0;194.0;188.0;134.0;200.0;194.0;188.0;194.0;188.0;200.0;164.0;188.0;194.0;200.0;182.0;200.0;200.0;200.0;200.0;194.0;188.0;164.0;170.0;176.0;176.0;194.0;188.0;194.0;164.0;158.0;200.0;182.0;158.0;170.0;200.0;200.0;176.0;200.0;200.0;200.0;194.0;86.0;176.0;116.0;152.0" keyTimes="0.0000;0.0169;0.0339;0.0508;0.0678;0.0847;0.1017;0.1186;0.1356;0.1525;0.1695;0.1864;0.2034;0.2203;0.2373;0.2542;0.2712;0.2881;0.3051;0.3220;0.3390;0.3559;0.3729;0.3898;0.4068;0.4237;0.4407;0.4576;0.4746;0.4915;0.5085;0.5254;0.5424;0.5593;0.5763;0.5932;0.6102;0.6271;0.6441;0.6610;0.6780;0.6949;0.7119;0.7288;0.7458;0.7627;0.7797;0.7966;0.8136;0.8305;0.8475;0.8644;0.8814;0.8983;0.9153;0.9322;0.9492;0.9661;0.9831;1.0000" dur="18s" repeatCount="indefinite"/>
+</circle>
+
+<!-- Interactive Hover Slices (active when opened in a browser tab) -->
+<g class="day-pt">
+    <title>2026-10-28: 1 contribution</title>
+    <rect x="56.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="64.0" y1="86" x2="64.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="64.0" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="64.0" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="131.0" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Oct 28: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-10-29: 16 contributions</title>
+    <rect x="71.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="78.8" y1="86" x2="78.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="78.8" cy="104.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="64.0" y="62.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="131.0" y="77.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Oct 29: 16</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-10-30: 13 contributions</title>
+    <rect x="86.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="93.6" y1="86" x2="93.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="93.6" cy="122.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="64.0" y="80.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="131.0" y="95.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Oct 30: 13</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-10-31: 9 contributions</title>
+    <rect x="101.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="108.3" y1="86" x2="108.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="108.3" cy="146.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="64.0" y="104.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="131.0" y="119.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Oct 31: 9</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-01: 1 contribution</title>
+    <rect x="115.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="123.1" y1="86" x2="123.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="123.1" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="64.0" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="131.0" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 1: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-02: 1 contribution</title>
+    <rect x="130.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="137.9" y1="86" x2="137.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="137.9" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="70.9" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="137.9" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 2: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-03: 15 contributions</title>
+    <rect x="145.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="152.7" y1="86" x2="152.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="152.7" cy="110.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="85.7" y="68.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="152.7" y="83.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 3: 15</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-04: 15 contributions</title>
+    <rect x="160.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="167.5" y1="86" x2="167.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="167.5" cy="110.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="100.5" y="68.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="167.5" y="83.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 4: 15</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-05: 4 contributions</title>
+    <rect x="175.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="182.2" y1="86" x2="182.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="182.2" cy="176.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="115.2" y="134.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="182.2" y="149.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 5: 4</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-06: 0 contributions</title>
+    <rect x="189.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="197.0" y1="86" x2="197.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="197.0" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="130.0" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="197.0" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 6: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-07: 0 contributions</title>
+    <rect x="204.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="211.8" y1="86" x2="211.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="211.8" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="144.8" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="211.8" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 7: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-08: 0 contributions</title>
+    <rect x="219.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="226.6" y1="86" x2="226.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="226.6" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="159.6" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="226.6" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 8: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-09: 0 contributions</title>
+    <rect x="234.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="241.4" y1="86" x2="241.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="241.4" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="174.4" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="241.4" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 9: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-10: 0 contributions</title>
+    <rect x="248.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="256.1" y1="86" x2="256.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="256.1" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="189.1" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="256.1" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 10: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-11: 3 contributions</title>
+    <rect x="263.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="270.9" y1="86" x2="270.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="270.9" cy="182.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="203.9" y="140.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="270.9" y="155.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 11: 3</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-12: 1 contribution</title>
+    <rect x="278.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="285.7" y1="86" x2="285.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="285.7" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="218.7" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="285.7" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 12: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-13: 1 contribution</title>
+    <rect x="293.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="300.5" y1="86" x2="300.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="300.5" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="233.5" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="300.5" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 13: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-14: 2 contributions</title>
+    <rect x="308.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="315.3" y1="86" x2="315.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="315.3" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="248.3" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="315.3" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 14: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-15: 11 contributions</title>
+    <rect x="322.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="330.0" y1="86" x2="330.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="330.0" cy="134.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="263.0" y="92.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="330.0" y="107.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 15: 11</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-16: 0 contributions</title>
+    <rect x="337.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="344.8" y1="86" x2="344.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="344.8" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="277.8" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="344.8" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 16: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-17: 1 contribution</title>
+    <rect x="352.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="359.6" y1="86" x2="359.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="359.6" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="292.6" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="359.6" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 17: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-18: 2 contributions</title>
+    <rect x="367.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="374.4" y1="86" x2="374.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="374.4" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="307.4" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="374.4" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 18: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-19: 1 contribution</title>
+    <rect x="381.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="389.2" y1="86" x2="389.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="389.2" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="322.2" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="389.2" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 19: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-20: 2 contributions</title>
+    <rect x="396.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="403.9" y1="86" x2="403.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="403.9" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="336.9" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="403.9" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 20: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-21: 0 contributions</title>
+    <rect x="411.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="418.7" y1="86" x2="418.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="418.7" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="351.7" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="418.7" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 21: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-22: 6 contributions</title>
+    <rect x="426.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="433.5" y1="86" x2="433.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="433.5" cy="164.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="366.5" y="122.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="433.5" y="137.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 22: 6</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-23: 2 contributions</title>
+    <rect x="441.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="448.3" y1="86" x2="448.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="448.3" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="381.3" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="448.3" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 23: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-24: 1 contribution</title>
+    <rect x="455.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="463.1" y1="86" x2="463.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="463.1" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="396.1" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="463.1" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 24: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-25: 0 contributions</title>
+    <rect x="470.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="477.8" y1="86" x2="477.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="477.8" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="410.8" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="477.8" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 25: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-26: 3 contributions</title>
+    <rect x="485.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="492.6" y1="86" x2="492.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="492.6" cy="182.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="425.6" y="140.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="492.6" y="155.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 26: 3</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-27: 0 contributions</title>
+    <rect x="500.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="507.4" y1="86" x2="507.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="507.4" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="440.4" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="507.4" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 27: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-28: 0 contributions</title>
+    <rect x="514.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="522.2" y1="86" x2="522.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="522.2" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="455.2" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="522.2" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 28: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-29: 0 contributions</title>
+    <rect x="529.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="536.9" y1="86" x2="536.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="536.9" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="469.9" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="536.9" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 29: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-11-30: 0 contributions</title>
+    <rect x="544.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="551.7" y1="86" x2="551.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="551.7" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="484.7" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="551.7" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Nov 30: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-01: 1 contribution</title>
+    <rect x="559.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="566.5" y1="86" x2="566.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="566.5" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="499.5" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="566.5" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 1: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-02: 2 contributions</title>
+    <rect x="574.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="581.3" y1="86" x2="581.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="581.3" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="514.3" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="581.3" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 2: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-03: 6 contributions</title>
+    <rect x="588.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="596.1" y1="86" x2="596.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="596.1" cy="164.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="529.1" y="122.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="596.1" y="137.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 3: 6</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-04: 5 contributions</title>
+    <rect x="603.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="610.8" y1="86" x2="610.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="610.8" cy="170.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="543.8" y="128.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="610.8" y="143.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 4: 5</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-05: 4 contributions</title>
+    <rect x="618.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="625.6" y1="86" x2="625.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="625.6" cy="176.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="558.6" y="134.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="625.6" y="149.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 5: 4</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-06: 4 contributions</title>
+    <rect x="633.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="640.4" y1="86" x2="640.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="640.4" cy="176.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="573.4" y="134.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="640.4" y="149.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 6: 4</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-07: 1 contribution</title>
+    <rect x="647.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="655.2" y1="86" x2="655.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="655.2" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="588.2" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="655.2" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 7: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-08: 2 contributions</title>
+    <rect x="662.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="670.0" y1="86" x2="670.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="670.0" cy="188.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="603.0" y="146.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="670.0" y="161.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 8: 2</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-09: 1 contribution</title>
+    <rect x="677.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="684.7" y1="86" x2="684.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="684.7" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="617.7" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="684.7" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 9: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-10: 6 contributions</title>
+    <rect x="692.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="699.5" y1="86" x2="699.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="699.5" cy="164.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="632.5" y="122.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="699.5" y="137.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 10: 6</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-11: 7 contributions</title>
+    <rect x="707.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="714.3" y1="86" x2="714.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="714.3" cy="158.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="647.3" y="116.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="714.3" y="131.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 11: 7</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-12: 0 contributions</title>
+    <rect x="721.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="729.1" y1="86" x2="729.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="729.1" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="662.1" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="729.1" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 12: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-13: 3 contributions</title>
+    <rect x="736.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="743.9" y1="86" x2="743.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="743.9" cy="182.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="676.9" y="140.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="743.9" y="155.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 13: 3</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-14: 7 contributions</title>
+    <rect x="751.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="758.6" y1="86" x2="758.6" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="758.6" cy="158.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="691.6" y="116.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="758.6" y="131.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 14: 7</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-15: 5 contributions</title>
+    <rect x="766.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="773.4" y1="86" x2="773.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="773.4" cy="170.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="706.4" y="128.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="773.4" y="143.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 15: 5</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-16: 0 contributions</title>
+    <rect x="780.9" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="788.2" y1="86" x2="788.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="788.2" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="721.2" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="788.2" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 16: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-17: 0 contributions</title>
+    <rect x="795.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="803.0" y1="86" x2="803.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="803.0" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="736.0" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="803.0" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 17: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-18: 4 contributions</title>
+    <rect x="810.5" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="817.8" y1="86" x2="817.8" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="817.8" cy="176.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="750.8" y="134.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="817.8" y="149.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 18: 4</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-19: 0 contributions</title>
+    <rect x="825.3" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="832.5" y1="86" x2="832.5" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="832.5" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="765.5" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="832.5" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 19: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-20: 0 contributions</title>
+    <rect x="840.1" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="847.3" y1="86" x2="847.3" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="847.3" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="780.3" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="847.3" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 20: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-21: 0 contributions</title>
+    <rect x="854.8" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="862.1" y1="86" x2="862.1" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="862.1" cy="200.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="795.1" y="158.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="862.1" y="173.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 21: 0</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-22: 1 contribution</title>
+    <rect x="869.6" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="876.9" y1="86" x2="876.9" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="876.9" cy="194.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="802.0" y="152.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="869.0" y="167.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 22: 1</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-23: 19 contributions</title>
+    <rect x="884.4" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="891.7" y1="86" x2="891.7" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="891.7" cy="86.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="802.0" y="56.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="869.0" y="71.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 23: 19</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-24: 4 contributions</title>
+    <rect x="899.2" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="906.4" y1="86" x2="906.4" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="906.4" cy="176.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="802.0" y="134.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="869.0" y="149.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 24: 4</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-25: 14 contributions</title>
+    <rect x="914.0" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="921.2" y1="86" x2="921.2" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="921.2" cy="116.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="802.0" y="74.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="869.0" y="89.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 25: 14</text>
+    </g>
+  </g><g class="day-pt">
+    <title>2026-12-26: 8 contributions</title>
+    <rect x="928.7" y="78" width="14.5" height="130" fill="transparent"/>
+    <line class="hl" x1="936.0" y1="86" x2="936.0" y2="200" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle class="hl" cx="936.0" cy="152.0" r="5" fill="#FBBF24" stroke="#090E1A" stroke-width="1.5"/>
+    <g class="hl">
+      <rect x="802.0" y="110.0" width="134" height="24" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="869.0" y="125.5" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" font-weight="700">Dec 26: 8</text>
+    </g>
+  </g>
+
+<!-- Date axis ticks -->
+<text x="64" y="218" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Oct 28</text>
+<text x="500" y="218" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Nov 27</text>
+<text x="936" y="218" text-anchor="end" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Dec 26</text>
+
+<!-- Bottom Half: Trophy Cabinet -->
+<line x1="42" y1="238" x2="958" y2="238" stroke="#1E293B" stroke-width="1"/>
+<text x="42" y="268" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="15.5" font-weight="700">Trophy Cabinet</text>
+<text x="958" y="268" text-anchor="end" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" letter-spacing="1.4">RANKED FROM LIVE DATA · D → S</text>
+<g transform="translate(114 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#F59E0B" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#FBBF24"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#FBBF24" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">A</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">293</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Commits</text>
+  </g><g transform="translate(268 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#0EA5E9" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#38BDF8"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#38BDF8" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">B</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">11d</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Best Streak</text>
+  </g><g transform="translate(422 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#0EA5E9" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#38BDF8"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#38BDF8" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">B</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">18w</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Active Weeks</text>
+  </g><g transform="translate(576 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#0EA5E9" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#38BDF8"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#38BDF8" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">B</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">10</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Repositories</text>
+  </g><g transform="translate(730 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#0EA5E9" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#38BDF8"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#38BDF8" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">B</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">Lv.6</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Dev Level</text>
+  </g><g transform="translate(884 274)">
+    <ellipse cx="0" cy="108" rx="44" ry="8" fill="#F59E0B" opacity="0.22" filter="url(#softGlow)"/>
+    <g>
+      <path d="M-24,26 C-34,26 -34,44 -20,46" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24,26 C34,26 34,44 20,46" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-24,18 L24,18 L18,52 C14,66 -14,66 -18,52 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="-5" y="62" width="10" height="16" rx="2" fill="#FBBF24"/>
+      <rect x="-19" y="78" width="38" height="9" rx="3" fill="#FBBF24" opacity="0.9"/>
+      <text x="0" y="46" text-anchor="middle" fill="#090E1A" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="14" font-weight="800">A</text>
+    </g>
+    <text x="0" y="108" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">PULSE</text>
+    <text x="0" y="124" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Pet Tier</text>
+  </g>
+</svg>

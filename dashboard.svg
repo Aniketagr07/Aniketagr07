@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="368" viewBox="0 0 1000 368" role="img" aria-labelledby="t d">
+<title id="t">Byte Code Pet and Developer XP Dashboard</title>
+<desc id="d">Companion Byte at stage PULSE, level 6, 43/50 XP, 293 annual contributions, 5 day streak.</desc>
+<defs>
+  
+  <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070B16"/>
+    <stop offset="55%" stop-color="#0B1120"/>
+    <stop offset="100%" stop-color="#0E1328"/>
+  </linearGradient>
+  <radialGradient id="glowCyan" cx="16%" cy="20%" r="55%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAmber" cx="84%" cy="76%" r="48%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowViolet" cx="82%" cy="18%" r="45%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#FBBF24"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="auraGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="14" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <linearGradient id="petShell" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#1E293B"/>
+    <stop offset="100%" stop-color="#0B1324"/>
+  </linearGradient>
+</defs>
+
+<rect width="1000" height="368" rx="22" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1"/>
+<rect width="1000" height="368" rx="22" fill="url(#glowCyan)"/>
+<rect width="1000" height="368" rx="22" fill="url(#glowAmber)"/>
+
+<!-- Header -->
+<text x="42" y="42" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11.5" letter-spacing="2">COMPANION // BYTE · XP &amp; LEVEL SYSTEM</text>
+<rect x="814" y="22" width="144" height="28" rx="14" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="832" cy="36" r="4" fill="#22D3EE">
+  <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/>
+</circle>
+<text x="844" y="40" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" letter-spacing="1.2">IN FLOW</text>
+<line x1="42" y1="60" x2="958" y2="60" stroke="#162238" stroke-width="1"/>
+
+<!-- Left Card: Evolving Byte Pet -->
+<rect x="42" y="78" width="286" height="260" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+<text x="64" y="106" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5" letter-spacing="1.5">FORM STATUS</text>
+<rect x="234" y="90" width="72" height="22" rx="11" fill="#0F1B33" stroke="#38BDF8" stroke-width="0.9"/>
+<text x="270" y="105" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="700" letter-spacing="1">PULSE</text>
+
+<ellipse cx="185" cy="272" rx="48" ry="8" fill="#020617" opacity="0.8">
+  <animate attributeName="rx" values="48;40;48" dur="3.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.8;0.45;0.8" dur="3.4s" repeatCount="indefinite"/>
+</ellipse>
+
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="3.4s" repeatCount="indefinite"/>
+  
+  <ellipse cx="185" cy="198" rx="76" ry="22" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.6" transform="rotate(-16 185 198)">
+    <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="3.6s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="185" cy="198" rx="84" ry="24" fill="none" stroke="#8B5CF6" stroke-width="1.3" stroke-opacity="0.55" transform="rotate(20 185 198)">
+    <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4.2s" repeatCount="indefinite"/>
+  </ellipse>
+  
+
+  <circle cx="185" cy="198" r="52" fill="#38BDF8" opacity="0.12" filter="url(#auraGlow)"/>
+  
+  <line x1="185" y1="146" x2="185" y2="128" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="185" cy="124" r="5" fill="#38BDF8" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  <polygon points="126,188 112,202 126,216" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+    <polygon points="244,188 258,202 244,216" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  
+
+  <rect x="132" y="148" width="106" height="96" rx="34" fill="url(#petShell)" stroke="#38BDF8" stroke-width="1.8"/>
+  <rect x="146" y="170" width="78" height="52" rx="18" fill="#050811" stroke="#1E3A5F" stroke-width="1"/>
+  <path d="M156 177 L176 177" stroke="#334155" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="168" cy="194" rx="6.5" ry="9" fill="#38BDF8" filter="url(#softGlow)">
+    <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.90;0.94;0.98;1" dur="4.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="202" cy="194" rx="6.5" ry="9" fill="#38BDF8" filter="url(#softGlow)">
+    <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.90;0.94;0.98;1" dur="4.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <path d="M172 213 Q185 222 198 213" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="185" cy="233" r="3" fill="#38BDF8" opacity="0.85"/>
+</g>
+
+<text x="185" y="303" text-anchor="middle" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Tier 3 / 4 · PULSE Form</text>
+<text x="185" y="322" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.5">157 more to evolve to NEXUS</text>
+
+<!-- Right Top: 4 Balanced KPIs -->
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+  <rect x="348" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="366" y="106" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" letter-spacing="1.4">CONTRIBUTIONS</text>
+  <text x="366" y="154" fill="#F8FAFC" font-size="36" font-weight="700">293</text>
+  <text x="366" y="175" fill="#38BDF8" font-size="11.5">Last 12 months</text>
+
+  <rect x="506" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="524" y="106" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" letter-spacing="1.4">STREAK</text>
+  <text x="524" y="154" fill="#F8FAFC" font-size="36" font-weight="700">5<tspan font-size="18" fill="#64748B">d</tspan></text>
+  <text x="524" y="175" fill="#FBBF24" font-size="11.5">Best: 11d</text>
+
+  <rect x="664" y="78" width="144" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="682" y="106" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" letter-spacing="1.4">ACTIVE WEEKS</text>
+  <text x="682" y="154" fill="#F8FAFC" font-size="36" font-weight="700">18</text>
+  <text x="682" y="175" fill="#A78BFA" font-size="11.5">Consistent output</text>
+
+  <rect x="822" y="78" width="136" height="114" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+  <text x="840" y="106" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" letter-spacing="1.4">PUBLIC REPOS</text>
+  <text x="840" y="154" fill="#F8FAFC" font-size="36" font-weight="700">10</text>
+  <text x="840" y="175" fill="#22D3EE" font-size="11.5">GitHub owned</text>
+</g>
+
+<!-- Right Bottom: Level & XP Progression -->
+<rect x="348" y="208" width="610" height="130" rx="16" fill="#0A1120" stroke="#1E293B" stroke-width="1"/>
+<rect x="372" y="230" width="84" height="26" rx="13" fill="#0F1B33" stroke="#22D3EE" stroke-width="0.9"/>
+<text x="414" y="247" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1">LEVEL 6</text>
+<text x="472" y="248" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">Developer XP Progression</text>
+<text x="932" y="247" text-anchor="end" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="13">43 / 50 XP</text>
+
+<rect x="372" y="272" width="560" height="14" rx="7" fill="#111A2C" stroke="#1E293B" stroke-width="0.8"/>
+<rect x="372" y="272" width="482" height="14" rx="7" fill="url(#accentGrad)">
+  <animate attributeName="width" from="0" to="482" dur="1.4s" fill="freeze"/>
+</rect>
+
+<text x="372" y="312" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11.5">7 XP TO LEVEL 7 · 1 CONTRIBUTION = 1 XP</text>
+<text x="932" y="312" text-anchor="end" fill="#A78BFA" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="11.5">EVOLVE @ 450</text>
+</svg>

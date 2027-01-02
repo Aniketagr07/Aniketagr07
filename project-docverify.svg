@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="224" viewBox="0 0 490 224" role="img" aria-labelledby="p2t p2d">
+<title id="p2t">AI Document Verification</title>
+<desc id="p2d">Python-based automated verification pipeline applying AI workflows to streamline document checks.</desc>
+<defs>
+  <linearGradient id="p2bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070C18"/>
+    <stop offset="100%" stop-color="#0D1426"/>
+  </linearGradient>
+  <radialGradient id="p2glow" cx="12%" cy="14%" r="65%">
+    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="p2bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#FBBF24" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="p2clip"><rect width="490" height="224" rx="18"/></clipPath>
+</defs>
+
+<g clip-path="url(#p2clip)">
+  <rect width="490" height="224" rx="18" fill="url(#p2bg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect width="490" height="224" rx="18" fill="url(#p2glow)"/>
+
+  <!-- Animated accent energy bar along top edge -->
+  <rect x="-180" y="0" width="180" height="2.6" fill="url(#p2bar)">
+    <animate attributeName="x" values="-180;490" dur="5.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Corner header: Icon + Title + Category -->
+  <g transform="translate(24 26)">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#16140A" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.2"/>
+        <rect x="12" y="9" width="20" height="26" rx="3.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+        <line x1="16" y1="16" x2="28" y2="16" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="16" y1="22" x2="25" y2="22" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="16" y1="28" x2="22" y2="28" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="10" y1="12" x2="34" y2="12" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.9">
+          <animate attributeName="y1" values="12;32;12" dur="2.8s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="12;32;12" dur="2.8s" repeatCount="indefinite"/>
+        </line>
+  </g>
+  <text x="82" y="45" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2">AI Document Verification</text>
+  <circle cx="87" cy="61" r="3.2" fill="#FBBF24">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="96" y="65" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="600" letter-spacing="1.2">AI AUTOMATION · PYTHON</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="88" x2="466" y2="88" stroke="#18233A" stroke-width="1"/>
+
+  <!-- Description lines -->
+  <text x="26" y="120" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">Python-based automated verification pipeline applying</text><text x="26" y="140" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">AI workflows to streamline document checks.</text>
+
+  <!-- Tech pills -->
+  <g transform="translate(24 166)">
+    <rect x="0" y="0" width="65.2" height="24" rx="12" fill="#111A2E" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="32.6" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">Python</text><rect x="73.2" y="0" width="115.6" height="24" rx="12" fill="#111A2E" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="131.0" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">AI Automation</text><rect x="196.8" y="0" width="79.6" height="24" rx="12" fill="#111A2E" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="236.6" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">Pipeline</text>
+  </g>
+
+  <!-- Footer CTA pill -->
+  <text x="26" y="206" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="8.8">Aniketagr07/AI_Automated_Document-Verification</text>
+  <g transform="translate(338 190)">
+    <rect width="128" height="24" rx="12" fill="#0F1B33" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="64" y="15.5" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="700">OPEN REPO ↗</text>
+  </g>
+
+  <!-- Subtle outer frame highlight -->
+  <rect x="0.6" y="0.6" width="488.8" height="222.8" rx="17.5" fill="none" stroke="#FBBF24" stroke-opacity="0.22" stroke-width="1"/>
+</g>
+</svg>

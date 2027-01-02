@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="224" viewBox="0 0 490 224" role="img" aria-labelledby="p5t p5d">
+<title id="p5t">Full-Stack Journey</title>
+<desc id="p5d">End-to-end web path across React, Node.js, Express, databases, APIs, auth &amp; cloud deployment.</desc>
+<defs>
+  <linearGradient id="p5bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#070C18"/>
+    <stop offset="100%" stop-color="#0D1426"/>
+  </linearGradient>
+  <radialGradient id="p5glow" cx="12%" cy="14%" r="65%">
+    <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="p5bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#10B981" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="p5clip"><rect width="490" height="224" rx="18"/></clipPath>
+</defs>
+
+<g clip-path="url(#p5clip)">
+  <rect width="490" height="224" rx="18" fill="url(#p5bg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect width="490" height="224" rx="18" fill="url(#p5glow)"/>
+
+  <!-- Animated accent energy bar along top edge -->
+  <rect x="-180" y="0" width="180" height="2.6" fill="url(#p5bar)">
+    <animate attributeName="x" values="-180;490" dur="7.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Corner header: Icon + Title + Category -->
+  <g transform="translate(24 26)">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#091916" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
+        <polygon points="22,10 34,16 22,22 10,16" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linejoin="round">
+          <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/>
+        </polygon>
+        <polyline points="10,22 22,28 34,22" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linejoin="round">
+          <animate attributeName="stroke-opacity" values="0.8;0.35;0.8" dur="2.4s" repeatCount="indefinite"/>
+        </polyline>
+        <polyline points="10,28 22,34 34,28" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+  <text x="82" y="45" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2">Full-Stack Journey</text>
+  <circle cx="87" cy="61" r="3.2" fill="#10B981">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="96" y="65" fill="#10B981" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="600" letter-spacing="1.2">ENGINEERING LOG · WEB &amp; APIS</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="88" x2="466" y2="88" stroke="#18233A" stroke-width="1"/>
+
+  <!-- Description lines -->
+  <text x="26" y="120" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">End-to-end web path across React, Node.js, Express,</text><text x="26" y="140" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.2">databases, APIs, auth &amp; cloud deployment.</text>
+
+  <!-- Tech pills -->
+  <g transform="translate(24 166)">
+    <rect x="0" y="0" width="58.0" height="24" rx="12" fill="#111A2E" stroke="#10B981" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="29.0" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">React</text><rect x="66" y="0" width="72.4" height="24" rx="12" fill="#111A2E" stroke="#10B981" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="102.2" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">Node.js</text><rect x="146.4" y="0" width="72.4" height="24" rx="12" fill="#111A2E" stroke="#10B981" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="182.6" y="15.5" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10.2" font-weight="600">Express</text>
+  </g>
+
+  <!-- Footer CTA pill -->
+  <text x="26" y="206" fill="#64748B" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10">Aniketagr07/Full-Stack-Journey</text>
+  <g transform="translate(338 190)">
+    <rect width="128" height="24" rx="12" fill="#0F1B33" stroke="#10B981" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="64" y="15.5" text-anchor="middle" fill="#10B981" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace" font-size="10" font-weight="700">OPEN REPO ↗</text>
+  </g>
+
+  <!-- Subtle outer frame highlight -->
+  <rect x="0.6" y="0.6" width="488.8" height="222.8" rx="17.5" fill="none" stroke="#10B981" stroke-opacity="0.22" stroke-width="1"/>
+</g>
+</svg>
